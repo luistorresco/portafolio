@@ -1,0 +1,167 @@
+---
+import '../styles/index.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, 'https://luistorres.dev');
+---
+
+<!doctype html>
+<html lang="es" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- SEO & Metadata -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/favicon-512.png" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content="/favicon-512.png" />
+
+    <!-- PWA Settings -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#2563EB" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+    <!-- JSON-LD Person Schema -->
+    <script type="application/ld+json" is:inline>
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Luis Fernando Torres Correa",
+        "jobTitle": "DevOps Engineer | Platform Engineer | Backend Developer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Itagüí",
+          "addressRegion": "Antioquia",
+          "addressCountry": "Colombia"
+        },
+        "url": "https://luistorres.dev",
+        "sameAs": [
+          "https://github.com/luistorresco",
+          "https://www.linkedin.com/in/luistorresco"
+        ],
+        "knowsAbout": [
+          "DevOps",
+          "Platform Engineering",
+          "Backend Development",
+          "Docker",
+          "Linux",
+          "Traefik",
+          "Node.js",
+          "PostgreSQL",
+          "CI/CD"
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-background text-textMain min-h-screen relative font-sans selection:bg-accentBlue/30 select-none md:select-text">
+    <!-- Top Progress Scroll Bar -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Cursor Glow Overlay (Dynamic on Desktop) -->
+    <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+
+    <!-- Skip to main content (A11y) -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-6 focus:py-3 focus:bg-accentBlue focus:text-white focus:rounded-lg">
+      Saltar al contenido principal
+    </a>
+
+    <!-- Layout Container -->
+    <div class="flex flex-col min-h-screen justify-between">
+      <slot name="header" />
+      
+      <main id="main-content" class="flex-grow">
+        <slot />
+      </main>
+
+      <slot name="footer" />
+    </div>
+
+    <!-- Back to Top Button -->
+    <button
+      id="back-to-top"
+      class="fixed bottom-6 right-6 p-3 rounded-full bg-surface border border-border text-textSub hover:text-accentCyan hover:border-accentCyan opacity-0 translate-y-4 pointer-events-none transition-all duration-300 z-40 focus:outline-none focus:ring-2 focus:ring-accentBlue"
+      aria-label="Volver arriba"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+
+    <!-- Global Client side Interactions Script -->
+    <script>
+      // 1. Scroll Progress Bar
+      window.addEventListener('scroll', () => {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        const progressBar = document.getElementById('scroll-progress');
+        if (progressBar) {
+          progressBar.style.width = scrolled + '%';
+        }
+
+        // 2. Back to Top visibility
+        const backToTopBtn = document.getElementById('back-to-top');
+        if (backToTopBtn) {
+          if (winScroll > 300) {
+            backToTopBtn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            backToTopBtn.classList.add('opacity-100', 'translate-y-0');
+          } else {
+            backToTopBtn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            backToTopBtn.classList.remove('opacity-100', 'translate-y-0');
+          }
+        }
+      });
+
+      // Back to top action
+      document.getElementById('back-to-top')?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // 3. Cursor Glow Effect
+      const cursorGlow = document.getElementById('cursor-glow');
+      
+      // Only attach mousemove on non-touch devices
+      if (window.matchMedia('(pointer: fine)').matches && cursorGlow) {
+        cursorGlow.style.opacity = '1';
+        window.addEventListener('mousemove', (e) => {
+          cursorGlow.style.left = e.clientX + 'px';
+          cursorGlow.style.top = e.clientY + 'px';
+        });
+      }
+
+      // 4. PWA Service Worker Registration
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then((reg) => console.log('Service Worker registrado con éxito:', reg.scope))
+            .catch((err) => console.error('Error al registrar Service Worker:', err));
+        });
+      }
+    </script>
+  </body>
+</html>

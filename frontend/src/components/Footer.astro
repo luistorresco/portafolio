@@ -1,0 +1,47 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-surface border-t border-border py-12 relative z-10" aria-label="Pie de página">
+  <div class="max-w-container-max mx-auto px-gutter flex flex-col md:flex-row justify-between items-center gap-6">
+    <!-- Brand / Name -->
+    <div class="space-y-1 text-center md:text-left">
+      <div class="text-white font-extrabold text-base tracking-tight">Luis Torres</div>
+      <p class="text-xs text-textSub font-mono">DevOps & Platform Engineering</p>
+    </div>
+
+    <!-- Copyright -->
+    <div class="text-xs text-textSub text-center font-mono">
+      &copy; {currentYear} LUIS FERNANDO TORRES CORREA. BUILT FOR ARCHITECTURAL PRECISION.
+    </div>
+
+    <!-- Social Links -->
+    <div class="flex items-center gap-6">
+      <a
+        href="https://github.com/luistorresco"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-xs font-mono font-bold text-textSub hover:text-accentCyan transition-colors focus:outline-none focus:ring-1 focus:ring-accentBlue p-1 rounded"
+        aria-label="Perfil de GitHub"
+      >
+        GITHUB
+      </a>
+      <a
+        href="https://www.linkedin.com/in/luistorresco"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-xs font-mono font-bold text-textSub hover:text-accentCyan transition-colors focus:outline-none focus:ring-1 focus:ring-accentBlue p-1 rounded"
+        aria-label="Perfil de LinkedIn"
+      >
+        LINKEDIN
+      </a>
+      <a
+        href="mailto:l.torres@devops.com"
+        class="text-xs font-mono font-bold text-textSub hover:text-accentCyan transition-colors focus:outline-none focus:ring-1 focus:ring-accentBlue p-1 rounded"
+        aria-label="Enviar un correo electrónico"
+      >
+        EMAIL
+      </a>
+    </div>
+  </div>
+</footer>

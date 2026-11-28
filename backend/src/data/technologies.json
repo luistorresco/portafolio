@@ -1,0 +1,234 @@
+[
+  {
+    "id": "docker",
+    "name": "Docker",
+    "category": "Containers",
+    "level": 95,
+    "description": "Virtualización ligera y empaquetado de aplicaciones en contenedores reproducibles.",
+    "color": "#2496ED"
+  },
+  {
+    "id": "docker-compose",
+    "name": "Docker Compose",
+    "category": "Containers",
+    "level": 95,
+    "description": "Definición y ejecución de aplicaciones de múltiples contenedores de manera local y en VPS.",
+    "color": "#13002F"
+  },
+  {
+    "id": "docker-swarm",
+    "name": "Docker Swarm",
+    "category": "Containers",
+    "level": 85,
+    "description": "Orquestación de clústeres nativos en entornos distribuidos de alta disponibilidad.",
+    "color": "#2496ED"
+  },
+  {
+    "id": "portainer",
+    "name": "Portainer",
+    "category": "Containers",
+    "level": 90,
+    "description": "Panel de administración visual para la gestión y monitorización de contenedores y servicios.",
+    "color": "#13BEF2"
+  },
+  {
+    "id": "traefik",
+    "name": "Traefik",
+    "category": "Reverse Proxy",
+    "level": 90,
+    "description": "Edge router moderno y reverse proxy con descubrimiento automático de servicios y SSL automático.",
+    "color": "#24A1C1"
+  },
+  {
+    "id": "nginx",
+    "name": "Nginx",
+    "category": "Reverse Proxy",
+    "level": 85,
+    "description": "Servidor web de alto rendimiento, proxy reverso, balanceador y caché de contenido.",
+    "color": "#009639"
+  },
+  {
+    "id": "apache",
+    "name": "Apache",
+    "category": "Reverse Proxy",
+    "level": 70,
+    "description": "Servidor web clásico para despliegues heredados y configuraciones personalizadas de directorios.",
+    "color": "#D22128"
+  },
+  {
+    "id": "cloudflare",
+    "name": "Cloudflare",
+    "category": "Cloud & Networking",
+    "level": 90,
+    "description": "Seguridad DNS, CDN de alto rendimiento, protección DDoS y reglas de redirección al borde.",
+    "color": "#F38020"
+  },
+  {
+    "id": "dns",
+    "name": "DNS Management",
+    "category": "Cloud & Networking",
+    "level": 90,
+    "description": "Configuración fina de registros DNS (A, CNAME, TXT, MX) y propagación segura.",
+    "color": "#1A56DB"
+  },
+  {
+    "id": "ssl-tls",
+    "name": "SSL / TLS",
+    "category": "Cloud & Networking",
+    "level": 95,
+    "description": "Administración de criptografía de transporte, certificados Let's Encrypt y políticas TLS 1.3.",
+    "color": "#0284C7"
+  },
+  {
+    "id": "wireguard",
+    "name": "WireGuard",
+    "category": "Cloud & Networking",
+    "level": 80,
+    "description": "VPN moderna, rápida y segura para interconectar de forma privada VPS e infraestructura local.",
+    "color": "#881337"
+  },
+  {
+    "id": "postgresql",
+    "name": "PostgreSQL",
+    "category": "Databases",
+    "level": 90,
+    "description": "Base de datos relacional avanzada con soporte para JSON, transacciones y backups automáticos.",
+    "color": "#4169E1"
+  },
+  {
+    "id": "redis",
+    "name": "Redis",
+    "category": "Databases",
+    "level": 85,
+    "description": "Almacenamiento en memoria ultrarrápido utilizado para caché de datos y gestión de colas.",
+    "color": "#DC382D"
+  },
+  {
+    "id": "mongodb",
+    "name": "MongoDB",
+    "category": "Databases",
+    "level": 80,
+    "description": "Base de datos documental NoSQL flexible para aplicaciones de rápido desarrollo y persistencia ágil.",
+    "color": "#47A248"
+  },
+  {
+    "id": "rabbitmq",
+    "name": "RabbitMQ",
+    "category": "Messaging & Storage",
+    "level": 75,
+    "description": "Broker de mensajería altamente escalable que soporta protocolos AMQP de cola de trabajo distribuidos.",
+    "color": "#FF6600"
+  },
+  {
+    "id": "minio",
+    "name": "MinIO",
+    "category": "Messaging & Storage",
+    "level": 90,
+    "description": "Almacenamiento de objetos de alto rendimiento compatible con la API Amazon S3 para copias de seguridad.",
+    "color": "#C72C48"
+  },
+  {
+    "id": "n8n",
+    "name": "n8n",
+    "category": "Automation",
+    "level": 95,
+    "description": "Automatización avanzada de flujos de trabajo basada en nodos que conecta APIs internas y externas.",
+    "color": "#FF6C37"
+  },
+  {
+    "id": "github-actions",
+    "name": "GitHub Actions",
+    "category": "Automation",
+    "level": 90,
+    "description": "Automatización de pipelines CI/CD que compilan, prueban y despliegan contenedores al VPS.",
+    "color": "#24292E"
+  },
+  {
+    "id": "grafana",
+    "name": "Grafana",
+    "category": "Monitoring",
+    "level": 85,
+    "description": "Dashboard interactivo para visualizar métricas, crear alertas críticas y observar logs agregados.",
+    "color": "#F46800"
+  },
+  {
+    "id": "prometheus",
+    "name": "Prometheus",
+    "category": "Monitoring",
+    "level": 85,
+    "description": "Sistema de alertas y recolección de métricas de series temporales mediante scraping HTTP.",
+    "color": "#E6522C"
+  },
+  {
+    "id": "nodejs",
+    "name": "Node.js",
+    "category": "Backend",
+    "level": 90,
+    "description": "Entorno de tiempo de ejecución para JavaScript asíncrono orientado a eventos para servicios backend.",
+    "color": "#339933"
+  },
+  {
+    "id": "express",
+    "name": "Express",
+    "category": "Backend",
+    "level": 90,
+    "description": "Framework web minimalista e intuitivo para crear APIs RESTful modulares.",
+    "color": "#000000"
+  },
+  {
+    "id": "typescript",
+    "name": "TypeScript",
+    "category": "Backend",
+    "level": 85,
+    "description": "Superconjunto tipado estático de JavaScript que previene errores y mejora el autocompletado.",
+    "color": "#3178C6"
+  },
+  {
+    "id": "javascript",
+    "name": "JavaScript",
+    "category": "Backend",
+    "level": 90,
+    "description": "Lenguaje principal para scripting del lado del cliente y servidor dinámico.",
+    "color": "#F7DF1E"
+  },
+  {
+    "id": "astro",
+    "name": "Astro",
+    "category": "Frontend",
+    "level": 90,
+    "description": "Framework orientado a contenido enfocado en la velocidad mediante islas y prerenderizado estático.",
+    "color": "#FF5D01"
+  },
+  {
+    "id": "tailwind-css",
+    "name": "Tailwind CSS",
+    "category": "Frontend",
+    "level": 95,
+    "description": "Framework de CSS utilitario que permite estructurar diseños premium responsivos de forma rápida.",
+    "color": "#06B6D4"
+  },
+  {
+    "id": "ubuntu",
+    "name": "Ubuntu",
+    "category": "Operating Systems",
+    "level": 90,
+    "description": "Distribución Linux enfocada a servidores con un ecosistema robusto y soporte LTS extenso.",
+    "color": "#E95420"
+  },
+  {
+    "id": "debian",
+    "name": "Debian",
+    "category": "Operating Systems",
+    "level": 85,
+    "description": "El sistema operativo universal, base estable y ligera para infraestructuras e imágenes Docker.",
+    "color": "#A81D33"
+  },
+  {
+    "id": "linux",
+    "name": "Linux",
+    "category": "Operating Systems",
+    "level": 90,
+    "description": "Núcleo del sistema operativo, gestión de procesos, almacenamiento en red, puertos y SSH.",
+    "color": "#FCC624"
+  }
+]

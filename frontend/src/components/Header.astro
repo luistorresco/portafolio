@@ -1,0 +1,89 @@
+---
+---
+<header id="site-header" class="fixed top-0 left-0 w-full z-50 bg-background/60 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+  <nav class="max-w-container-max mx-auto px-gutter flex justify-between items-center h-20" aria-label="Navegación principal">
+    <!-- Brand / Title -->
+    <a href="#" class="text-xl font-bold tracking-tight text-white hover:text-accentCyan transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accentBlue rounded">
+      Luis Torres
+    </a>
+
+    <!-- Desktop Navigation -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#about" class="text-sm font-medium text-textSub hover:text-accentCyan transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accentBlue rounded">Sobre mí</a>
+      <a href="#universe" class="text-sm font-medium text-textSub hover:text-accentCyan transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accentBlue rounded">Universo</a>
+      <a href="#skills" class="text-sm font-medium text-textSub hover:text-accentCyan transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accentBlue rounded">Tecnologías</a>
+      <a href="#projects" class="text-sm font-medium text-textSub hover:text-accentCyan transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accentBlue rounded">Proyectos</a>
+      <a href="#experience" class="text-sm font-medium text-textSub hover:text-accentCyan transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accentBlue rounded">Experiencia</a>
+      <a href="#contact" class="text-sm font-medium text-textSub hover:text-accentCyan transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accentBlue rounded">Contacto</a>
+      
+      <!-- CTA Button -->
+      <a href="https://www.linkedin.com/in/luistorresco/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-accentBlue text-white text-sm font-semibold rounded-lg hover:scale-105 transition-transform duration-200 focus:outline-none focus:ring-2 focus:ring-accentCyan shadow-lg shadow-accentBlue/25">
+        Contratar
+      </a>
+    </div>
+
+    <!-- Mobile Menu Toggle Button -->
+    <button id="mobile-menu-btn" class="md:hidden p-2 text-textSub hover:text-white focus:outline-none focus:ring-2 focus:ring-accentBlue rounded" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu Panel -->
+  <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-surface/95 border-b border-border py-6 px-gutter flex flex-col gap-5 shadow-2xl transition-all duration-300" aria-label="Menú móvil">
+    <a href="#about" class="text-base font-semibold text-textSub hover:text-accentCyan transition-colors duration-200">Sobre mí</a>
+    <a href="#universe" class="text-base font-semibold text-textSub hover:text-accentCyan transition-colors duration-200">Universo</a>
+    <a href="#skills" class="text-base font-semibold text-textSub hover:text-accentCyan transition-colors duration-200">Tecnologías</a>
+    <a href="#projects" class="text-base font-semibold text-textSub hover:text-accentCyan transition-colors duration-200">Proyectos</a>
+    <a href="#experience" class="text-base font-semibold text-textSub hover:text-accentCyan transition-colors duration-200">Experiencia</a>
+    <a href="#contact" class="text-base font-semibold text-textSub hover:text-accentCyan transition-colors duration-200">Contacto</a>
+    <a href="https://www.linkedin.com/in/luistorresco/" target="_blank" rel="noopener noreferrer" class="w-full text-center py-3 bg-accentBlue text-white font-semibold rounded-lg hover:bg-accentBlue/90 transition-colors">
+      Contratar en LinkedIn
+    </a>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  // Change header styling on scroll
+  window.addEventListener('scroll', () => {
+    if (header) {
+      if (window.scrollY > 40) {
+        header.classList.add('bg-background/90', 'border-white/10', 'h-16');
+        header.querySelector('nav')?.classList.remove('h-20');
+        header.querySelector('nav')?.classList.add('h-16');
+      } else {
+        header.classList.remove('bg-background/90', 'border-white/10', 'h-16');
+        header.querySelector('nav')?.classList.remove('h-16');
+        header.querySelector('nav')?.classList.add('h-20');
+      }
+    }
+  });
+
+  // Mobile Menu toggling
+  menuBtn?.addEventListener('click', () => {
+    const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+    menuBtn.setAttribute('aria-expanded', String(!isExpanded));
+    mobileMenu?.classList.toggle('hidden');
+    
+    // Change menu icon between hamburger and close
+    if (!isExpanded) {
+      menuBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
+    } else {
+      menuBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>`;
+    }
+  });
+
+  // Close mobile menu when clicking a link
+  mobileMenu?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      menuBtn?.setAttribute('aria-expanded', 'false');
+      if (menuBtn) {
+        menuBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>`;
+      }
+    });
+  });
+</script>

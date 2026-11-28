@@ -1,0 +1,32 @@
+{
+  "name": "portfolio-frontend",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.2.0",
+    "@astrojs/tailwind": "^5.1.0",
+    "astro": "^4.5.9",
+    "canvas-confetti": "^1.9.3",
+    "gsap": "^3.15.1",
+    "lucide-react": "^0.354.0",
+    "motion": "^11.11.17",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "simple-icons": "^16.38.1",
+    "tailwindcss": "^3.4.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/canvas-confetti": "^1.6.4",
+    "@types/react": "^18.2.66",
+    "@types/react-dom": "^18.2.22",
+    "@types/three": "^0.187.0"
+  }
+}

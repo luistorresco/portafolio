@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import TechnologyUniverse from '../components/TechnologyUniverse.astro';
+import About from '../components/About.astro';
+import Certifications from '../components/Certifications.astro';
+import SkillsMatrix from '../islands/SkillsMatrix';
+import ProjectsGrid from '../islands/ProjectsGrid';
+import ResumeDownload from '../components/ResumeDownload.astro';
+import ContactForm from '../islands/ContactForm';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+  title="Luis Fernando Torres Correa | DevOps Engineer & Backend Developer"
+  description="Ingeniero DevOps y Desarrollador Backend apasionado por la automatización de infraestructura, la administración de sistemas Linux, clusters Docker Swarm y proxy Traefik."
+>
+  <!-- Mount Header in header slot -->
+  <Header slot="header" />
+
+  <!-- Hero Section -->
+  <Hero />
+
+  <!-- Immersive Technology Universe Section -->
+  <TechnologyUniverse />
+
+  <!-- About / Career Timeline Section -->
+  <About />
+
+  <!-- Certifications Section -->
+  <Certifications />
+
+  <!-- Interactive Skills Matrix Island -->
+  <SkillsMatrix client:visible />
+
+  <!-- Interactive Projects Grid Island -->
+  <ProjectsGrid client:visible />
+
+  <!-- CV Download Section -->
+  <ResumeDownload />
+
+  <!-- Contact Form Island -->
+  <ContactForm client:visible />
+
+  <!-- Mount Footer in footer slot -->
+  <Footer slot="footer" />
+</Layout>

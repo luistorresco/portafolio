@@ -1,0 +1,50 @@
+/* Technology Universe — styles that complement the Tailwind layer */
+
+#universe {
+  isolation: isolate;
+  background-color: #050505;
+  scroll-margin-top: 0;
+}
+
+/* Hide the default cursor over the canvas unless the interaction layer sets one */
+#universe canvas {
+  touch-action: pan-y;
+  outline: none;
+}
+
+/* Minimal scrollbar for the project carousel */
+.universe-carousel {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.universe-carousel::-webkit-scrollbar {
+  height: 6px;
+}
+
+.universe-carousel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.universe-carousel::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.3);
+  border-radius: 9999px;
+}
+
+.universe-carousel::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(34, 211, 238, 0.55);
+}
+
+/* Thin scrollbar inside the project panel */
+#universe [role='dialog'] .overflow-y-auto {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .universe-carousel {
+    scroll-behavior: auto;
+  }
+}

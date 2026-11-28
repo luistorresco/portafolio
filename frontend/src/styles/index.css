@@ -1,0 +1,134 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* Custom Global Design Settings */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #09090B;
+    color: #FFFFFF;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  body {
+    background-image: 
+      radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 100% 40%, rgba(6, 182, 212, 0.05) 0%, transparent 30%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+
+  /* Custom Selection */
+  ::selection {
+    background-color: rgba(37, 99, 235, 0.3);
+    color: #FFFFFF;
+  }
+}
+
+@layer components {
+  /* Premium Glassmorphism Card Style */
+  .glass-card {
+    background: rgba(17, 24, 39, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-card:hover {
+    background: rgba(17, 24, 39, 0.75);
+    border-color: rgba(37, 99, 235, 0.4);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7), 0 0 15px -3px rgba(37, 99, 235, 0.1);
+  }
+
+  /* Text Glow effect */
+  .text-glow {
+    text-shadow: 0 0 20px rgba(6, 182, 212, 0.5), 0 0 4px rgba(6, 182, 212, 0.3);
+  }
+
+  .text-glow-blue {
+    text-shadow: 0 0 20px rgba(37, 99, 235, 0.5), 0 0 4px rgba(37, 99, 235, 0.3);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1F2937;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2563EB;
+}
+
+/* Scroll Progress Bar styling */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(to right, #2563EB, #06B6D4);
+  z-index: 100;
+  width: 0%;
+  transition: width 0.1s ease-out;
+}
+
+/* Cursor Glow Overlay */
+.cursor-glow {
+  pointer-events: none;
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.06) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  mix-blend-mode: screen;
+  transition: opacity 0.5s ease;
+  opacity: 0;
+}
+
+/* Timeline Experience node animation */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.35);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.pulse-node {
+  position: relative;
+}
+
+.pulse-node::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: rgba(37, 99, 235, 0.4);
+  animation: pulse-ring 2s cubic-bezier(0.215, 0.610, 0.355, 1) infinite;
+}
+
+/* Interactive elements transition rules */
+.smooth-transition {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
