@@ -15,6 +15,16 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://luistorres.dev');
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t !== 'light') document.documentElement.classList.add('dark');
+          var l = localStorage.getItem('lang') || 'es';
+          document.documentElement.setAttribute('lang', l);
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="generator" content={Astro.generator} />
 

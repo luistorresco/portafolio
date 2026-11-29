@@ -4,10 +4,26 @@
 
 /* Custom Global Design Settings */
 @layer base {
+  :root {
+    --color-background: #FFFFFF;
+    --color-surface: #F3F4F6;
+    --color-border: #E5E7EB;
+    --color-text-main: #111827;
+    --color-text-sub: #4B5563;
+  }
+
+  .dark {
+    --color-background: #09090B;
+    --color-surface: #111827;
+    --color-border: #1F2937;
+    --color-text-main: #FFFFFF;
+    --color-text-sub: #9CA3AF;
+  }
+
   html {
     scroll-behavior: smooth;
-    background-color: #09090B;
-    color: #FFFFFF;
+    background-color: var(--color-background);
+    color: var(--color-text-main);
     font-family: 'Inter', sans-serif;
   }
   

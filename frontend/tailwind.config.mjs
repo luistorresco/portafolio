@@ -1,17 +1,17 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: ['./src/**/*.{astro,html,js,jsx,md,mdx,sgn,ts,tsx,vue}'],
   theme: {
     extend: {
       colors: {
-        background: '#09090B',
-        surface: '#111827',
-        border: '#1F2937',
+        background: 'var(--color-background)',
+        surface: 'var(--color-surface)',
+        border: 'var(--color-border)',
         accentBlue: '#2563EB',
         accentCyan: '#06B6D4',
-        textMain: '#FFFFFF',
-        textSub: '#9CA3AF',
-        // Optional status colors
+        textMain: 'var(--color-text-main)',
+        textSub: 'var(--color-text-sub)',
         success: '#10B981',
         warning: '#F59E0B',
         error: '#EF4444',
