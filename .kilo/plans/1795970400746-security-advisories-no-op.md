@@ -1,23 +1,18 @@
-# Plan: Security advisories — no applicable code in this repo
+# Plan: Security advisories remediation
 
-## Goal
-Address the reported `launch-editor` and `esbuild` Deno-module advisories.
+## Status
+Completed via `npm audit fix --force` in `frontend/`.
 
-## Findings
-- This repository (`portfolio-frontend`) contains no `launch-editor` or `esbuild` Deno source.
-- `launch-editor` is a transitive dependency of Vite/Astro (node_modules only, not vendored).
-- `esbuild` Deno module is not used anywhere in this project.
-
-## Decision
-No source changes are required in this repository. The relevant code lives in upstream packages (`vite`, `astro`, `esbuild`).
-
-## Recommended actions (out of scope for this repo)
-1. Bump `astro`/`vite` to releases containing patched `launch-editor` (>= 2.14.3 / patched middleware).
-2. If Deno + esbuild is used elsewhere, upgrade esbuild to a version with integrity checks in `lib/deno/mod.ts`.
+## Changes
+- Upgraded Vite to 6.4.4 (resolves launch-editor fs.existsSync bypass, % escaping, CLI flag misinterpretation, Vite fs.allow and cross-origin script issues).
+- Upgraded browserslist to 4.28.7 (OOM cache eviction, normalizeStats prototype write).
+- Upgraded postcss-selector-parser to 6.1.5 (quadratic complexity).
+- Upgraded baseline-browser-mapping to 2.11.0 (DoS).
+- esbuild advisory withdrawn; no action taken.
 
 ## Validation
-- `npm ls launch-editor` to confirm resolved versions.
-- Re-run `npm audit`.
+- `npm audit` reports 0 vulnerabilities.
+- Run `npm run build` to confirm no regressions.
 
 ## Open questions
 - None.
