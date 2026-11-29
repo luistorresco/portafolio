@@ -1,27 +1,38 @@
-# Plan: Tema claro/oscuro + toggle de idioma
+# Plan: Accesibilidad, tema claro y sistema de traducciones
 
 ## Objetivo
-Agregar botón de cambio de tema (claro/oscuro, actual oscuro) y botón de cambio de idioma funcional, con persistencia en `localStorage`, siguiendo el estilo Tailwind existente.
+Mejorar legibilidad del tema claro, revisar estados interactivos y completar i18n ES/EN con archivos centralizados.
 
-## Alcance
-- Tema: toggle manual con persistencia; soporte light/dark vía clase `dark` en `<html>` + variables CSS.
-- Idioma: español/inglés para UI (navegación/CTA) + atributo `lang`; persistencia. Traducción completa de contenido queda fuera de alcance (follow-up).
+## Fases
 
-## Cambios previstos
-1. `tailwind.config.mjs`: `darkMode: 'class'`.
-2. `src/styles/index.css`: variables CSS `--color-*` para light (`:root`) y dark (`.dark`); tokens Tailwind referencian vars.
-3. `src/layouts/Layout.astro`: script inline en `<head>` aplica tema/idioma guardados antes del paint; `lang` dinámico.
-4. `src/components/Header.astro`: botones toggle (sol/luna, globo) con clases existentes; script actualiza icono/texto y labels `data-i18n`.
-5. `src/lib/i18n.ts`: diccionario es/en para chrome + helper `applyLang`.
-6. `src/components/Header.astro` nav labels usan `data-i18n` keys.
+### Fase 1 — Infraestructura i18n
+- Crear `src/i18n/es.json` y `src/i18n/en.json` con todas las claves del catálogo (header, hero, about, certifications, universe, skills, projects, contact, footer, layout).
+- Reemplazar `src/lib/i18n.ts` para cargar JSONs y exponer `t(key, lang)` + fallback a `es` registrando clave faltante en consola.
+- Mover textos hardcodeados de componentes Astro/React a `data-i18n` / props traducidas.
+
+### Fase 2 — Tema claro accesible
+- Ajustar variables light en `src/styles/index.css`: fondos #FFFFFF/#F9FAFB, texto #111827/#374151, bordes #D1D5DB.
+- Asegurar hover/focus/active/disabled visibles: usar `ring-2 ring-accentBlue`, `bg-accentBlue/10`, bordes más oscuros en light.
+- Revisar cada componente interactivo (botones, links, tarjetas, inputs, modales, tooltips) para contraste AA en ambos temas.
+
+### Fase 3 — Estados interactivos
+- Estandarizar focus ring y hover en Header, ContactForm, ProjectsGrid, SkillsMatrix, TechnologyUniverse, ProjectPanel.
+- Verificar modales: focus trap, Escape, aria labels.
+
+### Fase 4 — Traducción completa
+- Traducir todos los textos de componentes y datos (projects/technologies/universe) o marcarlos con claves.
+- Footer, Layout a11y strings, SEO titles.
+
+### Fase 5 — Validación
+- Build, prueba manual tema claro/oscuro, hover/focus, cambio ES/EN, persistencia localStorage, sin textos sin traducir.
 
 ## Riesgos
-- Refactor de tokens a variables CSS puede afectar componentes; validar build.
-- Sin traducción completa, solo chrome cambia de idioma.
+- Volumen de traducción de data JSON (119 proyectos) — puede requerir automatización o dejar descripciones.
+- Refactor de tokens a vars ya iniciado; mantener compatibilidad.
 
 ## Validación
 - `npm run build` sin errores.
-- Toggle tema persiste tras reload; toggle idioma cambia labels y `lang`.
+- `npm audit` 0 vulns.
 
 ## Abierto
-- Ninguno.
+- ¿Traducir descripciones de proyectos (119) o solo UI chrome? Recomendado: UI chrome + títulos; descripciones mantener idioma original.

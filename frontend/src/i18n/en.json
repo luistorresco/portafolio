@@ -1,0 +1,137 @@
+{
+  "header": {
+    "brand": "Luis Torres",
+    "nav": {
+      "about": "About me",
+      "universe": "Universe",
+      "skills": "Technologies",
+      "projects": "Projects",
+      "experience": "Experience",
+      "contact": "Contact"
+    },
+    "cta": {
+      "hire": "Hire me",
+      "hireLinkedin": "Hire on LinkedIn"
+    },
+    "themeToggle": "Toggle theme",
+    "langToggle": "Toggle language",
+    "mobileMenu": "Open menu"
+  },
+  "hero": {
+    "badge": "Available for Projects",
+    "name": "Luis Fernando Torres Correa",
+    "role": "DevOps Engineer | Platform Engineer | Backend Developer",
+    "description": "I design and manage modern infrastructures using Docker, Linux and Node.js, automating processes and building reliable, scalable platforms.",
+    "cta": {
+      "downloadCV": "Download CV",
+      "viewProjects": "View projects",
+      "contact": "Contact me"
+    }
+  },
+  "about": {
+    "label": "ABOUT ME",
+    "heading": "Passion for Automation and System Resilience",
+    "timelineLabel": "TRAJECTORY AND CAPABILITIES",
+    "timelineHeading": "Infrastructure Milestones"
+  },
+  "certifications": {
+    "heading": "Certifications and Credentials"
+  },
+  "universe": {
+    "badge": "Technology Universe",
+    "heading": "A universe built with technology.",
+    "description": "Explore the tools, languages and technologies that are part of my software development experience.",
+    "instruction": "Select a technology to discover the projects I have built with it.",
+    "noscript": "The technology universe is an interactive 3D experience. Enable JavaScript to explore it, or check the skills section for the full list."
+  },
+  "skills": {
+    "badge": "TECHNOLOGIES",
+    "heading": "Skills Matrix",
+    "subtext": "Search, filter and explore the tools I use to automate and scale infrastructures.",
+    "searchPlaceholder": "Search technology...",
+    "emptyState": "No technologies matched your search.",
+    "radial": {
+      "title": "Level Metric",
+      "placeholder": "Hover over a technology to see its detailed metrics."
+    }
+  },
+  "projects": {
+    "badge": "PROJECTS",
+    "heading": "Projects and repositories",
+    "subtext": "Real implementations combining robust automation and secure backend code.",
+    "searchPlaceholder": "Search by technology or title...",
+    "sort": {
+      "newest": "Newest",
+      "oldest": "Oldest",
+      "alpha": "A-Z"
+    },
+    "tagFilter": { "all": "ALL" },
+    "emptyState": "No projects matched your search criteria.",
+    "card": {
+      "caseStudy": "CASE STUDY"
+    },
+    "pagination": {
+      "prev": "Previous page",
+      "label": "PAGE {current} OF {total}",
+      "next": "Next page"
+    },
+    "modal": {
+      "close": "Close case study details",
+      "descLabel": "Project Description",
+      "detailsLabel": "Details",
+      "stackLabel": "Tech Stack",
+      "btnGithub": "View on GitHub",
+      "btnDemo": "View Demo"
+    }
+  },
+  "contact": {
+    "badge": "CONTACT",
+    "heading": "Let's Talk Architecture",
+    "subtext": "Want to scale your infrastructure or automate complex processes? Fill out the form.",
+    "form": {
+      "nameLabel": "Full Name *",
+      "emailLabel": "Email *",
+      "companyLabel": "Company / Organization",
+      "messageLabel": "Message *",
+      "submit": "SEND INQUIRY"
+    },
+    "validation": {
+      "nameRequired": "Name is required",
+      "nameMinLength": "Name must be at least 2 characters",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Invalid email format",
+      "messageRequired": "Message is required",
+      "messageMinLength": "Message must be at least 10 characters"
+    },
+    "toast": {
+      "success": "Your email client opened with the message ready to send.",
+      "close": "Close notification"
+    }
+  },
+  "resume": {
+    "badge": "FULL PROFILE",
+    "heading": "Comprehensive Resume",
+    "cta": "Download Resume (.pdf)",
+    "previewLabel": "Document Preview"
+  },
+  "footer": {
+    "brand": "Luis Torres",
+    "tagline": "DevOps & Platform Engineering",
+    "copyright": "© {year} LUIS FERNANDO TORRES CORREA. BUILT FOR ARCHITECTURAL PRECISION.",
+    "social": {
+      "github": "GITHUB",
+      "githubAria": "GitHub profile",
+      "linkedin": "LINKEDIN",
+      "linkedinAria": "LinkedIn profile",
+      "email": "EMAIL",
+      "emailAria": "Send an email"
+    }
+  },
+  "layout": {
+    "skipLink": "Skip to main content",
+    "backToTop": "Back to top"
+  },
+  "stats": {
+    "labels": ["Years of Experience", "Completed Projects", "Technologies Mastered", "Deployed Services", "Automations"]
+  }
+}
