@@ -130,6 +130,7 @@
     document.documentElement.setAttribute('lang', lang);
     if (langBtn) langBtn.textContent = lang.toUpperCase();
     try { localStorage.setItem('lang', lang); } catch (e) {}
+    window.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
   }
   const initialLang = (localStorage.getItem('lang') || 'es');
   applyLang(initialLang);

@@ -1,38 +1,28 @@
-# Plan: Accesibilidad, tema claro y sistema de traducciones
+# Plan: Accesibilidad, tema claro y traducciones
 
-## Objetivo
-Mejorar legibilidad del tema claro, revisar estados interactivos y completar i18n ES/EN con archivos centralizados.
+## Estado actual
+- Infraestructura i18n creada (`src/i18n/es.json`, `en.json`, `src/lib/i18n.ts`).
+- Tema claro con variables CSS y focus ring.
+- Pendiente: textos hardcodeados en componentes (About, SkillsMatrix, ProjectsGrid, ContactForm, Universe, etc.) no usan traducciones; contraste light en hover.
 
-## Fases
+## Problema reportado
+En sección de categorías/habilidades, textos como "Configuración, optimización de kernel..." no son visibles (contraste) y no se traducen al cambiar idioma.
 
-### Fase 1 — Infraestructura i18n
-- Crear `src/i18n/es.json` y `src/i18n/en.json` con todas las claves del catálogo (header, hero, about, certifications, universe, skills, projects, contact, footer, layout).
-- Reemplazar `src/lib/i18n.ts` para cargar JSONs y exponer `t(key, lang)` + fallback a `es` registrando clave faltante en consola.
-- Mover textos hardcodeados de componentes Astro/React a `data-i18n` / props traducidas.
-
-### Fase 2 — Tema claro accesible
-- Ajustar variables light en `src/styles/index.css`: fondos #FFFFFF/#F9FAFB, texto #111827/#374151, bordes #D1D5DB.
-- Asegurar hover/focus/active/disabled visibles: usar `ring-2 ring-accentBlue`, `bg-accentBlue/10`, bordes más oscuros en light.
-- Revisar cada componente interactivo (botones, links, tarjetas, inputs, modales, tooltips) para contraste AA en ambos temas.
-
-### Fase 3 — Estados interactivos
-- Estandarizar focus ring y hover en Header, ContactForm, ProjectsGrid, SkillsMatrix, TechnologyUniverse, ProjectPanel.
-- Verificar modales: focus trap, Escape, aria labels.
-
-### Fase 4 — Traducción completa
-- Traducir todos los textos de componentes y datos (projects/technologies/universe) o marcarlos con claves.
-- Footer, Layout a11y strings, SEO titles.
-
-### Fase 5 — Validación
-- Build, prueba manual tema claro/oscuro, hover/focus, cambio ES/EN, persistencia localStorage, sin textos sin traducir.
+## Tareas
+1. About.astro: reemplazar strings hardcodeados por `data-i18n` y usar i18n loader; traducir competencias/milestones (mover a JSON o mantener ES).
+2. SkillsMatrix.tsx: usar i18n para badge, heading, subtext, placeholders, empty state, categorías; aplicar `applyLang` en cambio de idioma; re-render labels.
+3. Asegurar contraste light: en `.dark` ausente (light), textos de tarjetas/botones legibles; ajustar hover states para no mezclar colores.
+4. ProjectsGrid.tsx, ContactForm.tsx, TechnologyUniverse: migrar strings a i18n.
+5. Validar build, tema claro/oscuro, hover/focus, cambio ES/EN, persistencia.
 
 ## Riesgos
-- Volumen de traducción de data JSON (119 proyectos) — puede requerir automatización o dejar descripciones.
-- Refactor de tokens a vars ya iniciado; mantener compatibilidad.
+- Componentes React islands requieren pasar lang o leer localStorage al montar.
+- Datos (technologies/universe) con descripciones en ES; traducción completa fuera de alcance inicial.
 
 ## Validación
-- `npm run build` sin errores.
-- `npm audit` 0 vulns.
+- `npm run build` OK.
+- `npm audit` 0.
+- Prueba manual.
 
 ## Abierto
-- ¿Traducir descripciones de proyectos (119) o solo UI chrome? Recomendado: UI chrome + títulos; descripciones mantener idioma original.
+- ¿Traducir descripciones de tecnologías o solo UI chrome? Recomendado: UI chrome.

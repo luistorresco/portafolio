@@ -1,5 +1,26 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { getTechnologies, type Technology } from '../lib/portfolioData.js';
+
+const DICT = {
+  es: {
+    badge: 'TECNOLOGÍAS',
+    heading: 'Matriz de Habilidades',
+    subtext: 'Busca, filtra y explora las herramientas que utilizo para automatizar y escalar infraestructuras.',
+    searchPlaceholder: 'Buscar tecnología...',
+    emptyState: 'No se encontraron tecnologías que coincidan.',
+    radialTitle: 'Métrica de Nivel',
+    radialPlaceholder: 'Pasa el mouse sobre una tecnología para ver sus métricas detalladas.',
+  },
+  en: {
+    badge: 'TECHNOLOGIES',
+    heading: 'Skills Matrix',
+    subtext: 'Search, filter and explore the tools I use to automate and scale infrastructures.',
+    searchPlaceholder: 'Search technology...',
+    emptyState: 'No technologies matched your search.',
+    radialTitle: 'Level Metric',
+    radialPlaceholder: 'Hover over a technology to see its detailed metrics.',
+  },
+};
 
 // Inline Technical SVG Logos Map for visual excellence
 const TECH_ICONS: Record<string, React.ReactNode> = {
@@ -173,6 +194,13 @@ const CATEGORIES = [
 
 export default function SkillsMatrix() {
   const technologies = getTechnologies();
+  const [lang, setLang] = useState<'es' | 'en'>(() => (typeof window !== 'undefined' && localStorage.getItem('lang') === 'en') ? 'en' : 'es');
+  useEffect(() => {
+    const handler = (e: any) => setLang(e.detail === 'en' ? 'en' : 'es');
+    window.addEventListener('langchange', handler);
+    return () => window.removeEventListener('langchange', handler);
+  }, []);
+  const t = DICT[lang];
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [hoveredTech, setHoveredTech] = useState<Technology | null>(
@@ -214,16 +242,16 @@ export default function SkillsMatrix() {
         {/* Header */}
         <div className="mb-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
           <div>
-            <div className="font-mono text-accentCyan text-xs tracking-widest uppercase mb-2">TECNOLOGÍAS</div>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">Matriz de Habilidades</h2>
-            <p className="text-textSub mt-2 text-sm sm:text-base">Busca, filtra y explora las herramientas que utilizo para automatizar y escalar infraestructuras.</p>
+            <div className="font-mono text-accentCyan text-xs tracking-widest uppercase mb-2">{t.badge}</div>
+            <h2 className="text-3xl sm:text-4xl font-bold text-textMain tracking-tight">{t.heading}</h2>
+            <p className="text-textSub mt-2 text-sm sm:text-base">{t.subtext}</p>
           </div>
           
           {/* Instant Search */}
           <div className="w-full md:w-80 relative">
             <input
               type="text"
-              placeholder="Buscar tecnología..."
+               placeholder={t.searchPlaceholder}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full px-4 py-2.5 bg-background border border-border text-sm text-white rounded-lg focus:outline-none focus:border-accentBlue focus:ring-1 focus:ring-accentBlue transition-all"
@@ -266,7 +294,7 @@ export default function SkillsMatrix() {
                   {/* Details */}
                   <div className="flex-grow space-y-1">
                     <div className="flex justify-between items-center">
-                      <h3 className="text-white font-bold text-sm sm:text-base group-hover:text-accentCyan transition-colors">{tech.name}</h3>
+                      <h3 className="text-textMain font-bold text-sm sm:text-base group-hover:text-accentCyan transition-colors">{tech.name}</h3>
                       <span className="text-xs font-mono font-bold text-accentCyan bg-accentCyan/10 px-2 py-0.5 rounded-full border border-accentCyan/20">
                         {tech.level}%
                       </span>
@@ -285,14 +313,14 @@ export default function SkillsMatrix() {
               ))
             ) : (
               <div className="col-span-full py-16 text-center text-textSub font-mono text-sm border border-dashed border-border rounded-xl">
-                No se encontraron tecnologías que coincidan.
+                 {t.emptyState}
               </div>
             )}
           </div>
 
           {/* Right Grid: SVG Radial Skills Proficiency Chart */}
           <div className="lg:col-span-4 lg:sticky lg:top-24 flex flex-col items-center justify-center glass-card rounded-xl p-8 border border-border">
-            <h3 className="text-white font-bold font-mono text-sm tracking-wider uppercase mb-6">Métrica de Nivel</h3>
+            <h3 className="text-textMain font-bold font-mono text-sm tracking-wider uppercase mb-6">{t.radialTitle}</h3>
             
             {hoveredTech ? (
               <div className="w-full flex flex-col items-center">
@@ -325,7 +353,7 @@ export default function SkillsMatrix() {
                   
                   {/* Absolute Center text metrics */}
                   <div className="absolute flex flex-col items-center text-center">
-                    <span className="text-3xl font-extrabold text-white">{hoveredTech.level}%</span>
+                    <span className="text-textMain text-3xl font-extrabold">{hoveredTech.level}%</span>
                     <span className="text-xs font-mono text-textSub uppercase tracking-wider mt-1">{hoveredTech.name}</span>
                   </div>
                 </div>
@@ -335,13 +363,13 @@ export default function SkillsMatrix() {
                   <span className="px-3 py-1 text-xs font-mono font-bold rounded-full bg-surface border border-border inline-block" style={{ color: hoveredTech.color, borderColor: `${hoveredTech.color}40` }}>
                     {hoveredTech.category.toUpperCase()}
                   </span>
-                  <h4 className="text-white font-bold text-lg">{hoveredTech.name}</h4>
+                   <h4 className="text-textMain font-bold text-lg">{hoveredTech.name}</h4>
                   <p className="text-sm text-textSub leading-relaxed">{hoveredTech.description}</p>
                 </div>
               </div>
             ) : (
               <div className="text-textSub font-mono text-xs py-24 text-center">
-                Pasa el mouse sobre una tecnología para ver sus métricas detalladas.
+                 {t.radialPlaceholder}
               </div>
             )}
           </div>
