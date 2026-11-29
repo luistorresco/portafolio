@@ -133,7 +133,7 @@ export default function ContactForm() {
           
           <div className="text-center mb-10">
             <span className="font-mono text-accentCyan text-xs tracking-widest uppercase mb-2 block">CONTACTO</span>
-            <h2 className="text-3xl font-bold text-white tracking-tight">Hablemos de Arquitectura</h2>
+            <h2 className="text-3xl font-bold text-textMain tracking-tight">Hablemos de Arquitectura</h2>
             <p className="text-sm text-textSub mt-2 max-w-md mx-auto">
               ¿Quieres escalar tu infraestructura o necesitas automatizar procesos complejos? Completa el formulario.
             </p>
@@ -152,7 +152,7 @@ export default function ContactForm() {
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  className={`w-full px-4 py-2.5 bg-background border rounded-lg text-sm text-white focus:outline-none focus:ring-1 focus:ring-accentBlue ${errors.name ? 'border-error focus:border-error' : 'border-border focus:border-accentBlue'}`}
+                  className={`w-full px-4 py-2.5 bg-background border rounded-lg text-sm text-textMain focus:outline-none focus:ring-1 focus:ring-accentBlue ${errors.name ? 'border-error focus:border-error' : 'border-border focus:border-accentBlue'}`}
                   aria-required="true"
                   aria-invalid={errors.name ? 'true' : 'false'}
                   aria-describedby={errors.name ? 'name-error' : undefined}
@@ -171,7 +171,7 @@ export default function ContactForm() {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  className={`w-full px-4 py-2.5 bg-background border rounded-lg text-sm text-white focus:outline-none focus:ring-1 focus:ring-accentBlue ${errors.email ? 'border-error focus:border-error' : 'border-border focus:border-accentBlue'}`}
+                  className={`w-full px-4 py-2.5 bg-background border rounded-lg text-sm text-textMain focus:outline-none focus:ring-1 focus:ring-accentBlue ${errors.email ? 'border-error focus:border-error' : 'border-border focus:border-accentBlue'}`}
                   aria-required="true"
                   aria-invalid={errors.email ? 'true' : 'false'}
                   aria-describedby={errors.email ? 'email-error' : undefined}
@@ -192,7 +192,7 @@ export default function ContactForm() {
                 name="company"
                 value={formData.company}
                 onChange={handleChange}
-                className="w-full px-4 py-2.5 bg-background border border-border rounded-lg text-sm text-white focus:outline-none focus:border-accentBlue focus:ring-1 focus:ring-accentBlue"
+                className="w-full px-4 py-2.5 bg-background border border-border rounded-lg text-sm text-textMain focus:outline-none focus:border-accentBlue focus:ring-1 focus:ring-accentBlue"
               />
             </div>
 
@@ -205,7 +205,7 @@ export default function ContactForm() {
                 rows={5}
                 value={formData.message}
                 onChange={handleChange}
-                className={`w-full px-4 py-2.5 bg-background border rounded-lg text-sm text-white focus:outline-none focus:ring-1 focus:ring-accentBlue ${errors.message ? 'border-error focus:border-error' : 'border-border focus:border-accentBlue'}`}
+                className={`w-full px-4 py-2.5 bg-background border rounded-lg text-sm text-textMain focus:outline-none focus:ring-1 focus:ring-accentBlue ${errors.message ? 'border-error focus:border-error' : 'border-border focus:border-accentBlue'}`}
                 aria-required="true"
                 aria-invalid={errors.message ? 'true' : 'false'}
                 aria-describedby={errors.message ? 'message-error' : undefined}
@@ -248,7 +248,7 @@ export default function ContactForm() {
             
             <button
               onClick={() => setToast((prev) => ({ ...prev, show: false }))}
-              className="text-textSub hover:text-white ml-auto focus:outline-none"
+              className="text-textSub hover:text-textMain ml-auto focus:outline-none"
               aria-label="Cerrar notificación"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>

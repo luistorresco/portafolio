@@ -56,7 +56,7 @@ export default function StatsCounter() {
               key={idx}
               className={`p-4 ${idx > 0 && idx < 5 ? 'md:border-l border-border/40' : ''}`}
             >
-              <div className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight font-mono">
+              <div className="text-3xl sm:text-4xl font-extrabold text-textMain tracking-tight font-mono">
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-accentBlue to-accentCyan">
                   <AnimateNumber targetValue={item.value} />
                 </span>

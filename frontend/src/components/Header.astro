@@ -3,7 +3,7 @@
 <header id="site-header" class="fixed top-0 left-0 w-full z-50 bg-background/60 backdrop-blur-md border-b border-white/5 transition-all duration-300">
   <nav class="max-w-container-max mx-auto px-gutter flex justify-between items-center h-20" aria-label="Navegación principal">
     <!-- Brand / Title -->
-    <a href="#" class="text-xl font-bold tracking-tight text-white hover:text-accentCyan transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accentBlue rounded">
+    <a href="#" class="text-xl font-bold tracking-tight text-textMain hover:text-accentCyan transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accentBlue rounded">
       Luis Torres
     </a>
 
@@ -22,14 +22,14 @@
       </a>
 
       <!-- Theme Selector (System / Light / Dark) -->
-      <div role="group" aria-label="Tema de color" class="flex items-center gap-1 border border-border rounded-lg p-1">
-        <button type="button" class="theme-mode-btn p-1.5 rounded focus:outline-none focus:ring-2 focus:ring-accentBlue" data-theme-value="system" aria-pressed="false" aria-label="Sistema">
+      <div role="group" aria-label="Tema de color" class="flex items-center gap-1 border border-border rounded-lg p-1 bg-surface">
+        <button type="button" class="theme-mode-btn p-1.5 rounded text-textSub hover:text-accentCyan focus:outline-none focus:ring-2 focus:ring-accentBlue" data-theme-value="system" aria-pressed="false" aria-label="Sistema">
           <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18v12H3zM8 20h8"/></svg>
         </button>
-        <button type="button" class="theme-mode-btn p-1.5 rounded focus:outline-none focus:ring-2 focus:ring-accentBlue" data-theme-value="light" aria-pressed="false" aria-label="Claro">
+        <button type="button" class="theme-mode-btn p-1.5 rounded text-textSub hover:text-accentCyan focus:outline-none focus:ring-2 focus:ring-accentBlue" data-theme-value="light" aria-pressed="false" aria-label="Claro">
           <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg>
         </button>
-        <button type="button" class="theme-mode-btn p-1.5 rounded focus:outline-none focus:ring-2 focus:ring-accentBlue" data-theme-value="dark" aria-pressed="true" aria-label="Oscuro">
+        <button type="button" class="theme-mode-btn p-1.5 rounded text-textSub hover:text-accentCyan focus:outline-none focus:ring-2 focus:ring-accentBlue" data-theme-value="dark" aria-pressed="true" aria-label="Oscuro">
           <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
       </div>
@@ -41,7 +41,7 @@
     </div>
 
     <!-- Mobile Menu Toggle Button -->
-    <button id="mobile-menu-btn" class="md:hidden p-2 text-textSub hover:text-white focus:outline-none focus:ring-2 focus:ring-accentBlue rounded" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+    <button id="mobile-menu-btn" class="md:hidden p-2 text-textSub hover:text-textMain focus:outline-none focus:ring-2 focus:ring-accentBlue rounded" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
     </button>
   </nav>

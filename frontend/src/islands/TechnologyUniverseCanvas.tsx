@@ -179,7 +179,7 @@ export default function TechnologyUniverseCanvas() {
       {status === 'loading' && (
         <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-3">
           <span className="h-8 w-8 animate-spin rounded-full border-2 border-cyan-400/30 border-t-cyan-300" />
-          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/40">
+          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-textMain/40">
             Cargando universo
           </p>
         </div>
@@ -187,8 +187,8 @@ export default function TechnologyUniverseCanvas() {
 
       {status === 'error' && (
         <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-2 px-6 text-center">
-          <p className="text-sm text-white/70">No se pudo cargar el universo tecnológico.</p>
-          <p className="font-mono text-[10px] uppercase tracking-widest text-white/30">
+          <p className="text-sm text-textMain/70">No se pudo cargar el universo tecnológico.</p>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-textMain/30">
             Comprueba que el servidor esté disponible
           </p>
         </div>

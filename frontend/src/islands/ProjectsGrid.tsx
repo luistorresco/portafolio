@@ -79,7 +79,7 @@ export default function ProjectsGrid() {
         <div className="mb-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
           <div>
             <div className="font-mono text-accentCyan text-xs tracking-widest uppercase mb-2">PROYECTOS</div>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">Proyectos y repositorios</h2>
+            <h2 className="text-3xl sm:text-4xl font-bold text-textMain tracking-tight">Proyectos y repositorios</h2>
             <p className="text-textSub mt-2 text-sm sm:text-base">Implementaciones reales que combinan automatización robusta y código backend seguro.</p>
           </div>
           <div className="flex flex-wrap gap-4 w-full md:w-auto">
@@ -91,7 +91,7 @@ export default function ProjectsGrid() {
                 placeholder="Buscar por tecnología o título..."
                 value={searchQuery}
                 onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1); }}
-                className="w-full px-4 py-2.5 bg-surface border border-border text-sm text-white rounded-lg focus:outline-none focus:border-accentBlue focus:ring-1 focus:ring-accentBlue transition-all"
+                className="w-full px-4 py-2.5 bg-surface border border-border text-sm text-textMain rounded-lg focus:outline-none focus:border-accentBlue focus:ring-1 focus:ring-accentBlue transition-all"
               />
             </div>
 
@@ -116,7 +116,7 @@ export default function ProjectsGrid() {
             <button
               key={tag}
               onClick={() => { setSelectedTag(tag); setCurrentPage(1); }}
-              className={`px-3.5 py-1.5 rounded-md text-xs font-mono font-semibold border transition-all duration-200 ${selectedTag === tag ? 'bg-accentCyan/15 border-accentCyan text-accentCyan' : 'bg-surface border-border text-textSub hover:text-white'}`}
+              className={`px-3.5 py-1.5 rounded-md text-xs font-mono font-semibold border transition-all duration-200 ${selectedTag === tag ? 'bg-accentCyan/15 border-accentCyan text-accentCyan' : 'bg-surface border-border text-textSub hover:text-textMain'}`}
             >
               {tag.toUpperCase()}
             </button>
@@ -149,7 +149,7 @@ export default function ProjectsGrid() {
                 {/* Text Content */}
                 <div className="p-6 flex-grow flex flex-col justify-between">
                   <div className="space-y-2">
-                    <h3 className="text-lg font-bold text-white group-hover:text-accentCyan transition-colors duration-200 line-clamp-1">{project.title}</h3>
+                    <h3 className="text-lg font-bold text-textMain group-hover:text-accentCyan transition-colors duration-200 line-clamp-1">{project.title}</h3>
                     <p className="text-xs sm:text-sm text-textSub leading-relaxed line-clamp-3">{project.description}</p>
                   </div>
                   
@@ -172,7 +172,7 @@ export default function ProjectsGrid() {
                     <div className="flex justify-between items-center border-t border-border/30 pt-3">
                       <button
                         onClick={() => openModal(project)}
-                        className="text-xs font-bold font-mono text-accentCyan hover:text-white transition-colors flex items-center gap-1.5 focus:outline-none focus:ring-1 focus:ring-accentCyan p-1 rounded"
+                        className="text-xs font-bold font-mono text-accentCyan hover:text-textMain transition-colors flex items-center gap-1.5 focus:outline-none focus:ring-1 focus:ring-accentCyan p-1 rounded"
                       >
                         CASO DE ESTUDIO
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
@@ -184,7 +184,7 @@ export default function ProjectsGrid() {
                           href={project.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="p-1.5 text-textSub hover:text-white rounded border border-transparent hover:border-border transition-all focus:outline-none focus:ring-1 focus:ring-accentBlue"
+                          className="p-1.5 text-textSub hover:text-textMain rounded border border-transparent hover:border-border transition-all focus:outline-none focus:ring-1 focus:ring-accentBlue"
                           aria-label={`Código de ${project.title} en Github`}
                         >
                           <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
@@ -221,7 +221,7 @@ export default function ProjectsGrid() {
             <button
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
               disabled={currentPage === 1}
-              className="p-2 border border-border rounded bg-surface text-textSub hover:text-white disabled:opacity-30 disabled:hover:text-textSub transition-all cursor-pointer"
+              className="p-2 border border-border rounded bg-surface text-textSub hover:text-textMain disabled:opacity-30 disabled:hover:text-textSub transition-all cursor-pointer"
               aria-label="Página anterior"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
@@ -234,7 +234,7 @@ export default function ProjectsGrid() {
             <button
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
-              className="p-2 border border-border rounded bg-surface text-textSub hover:text-white disabled:opacity-30 disabled:hover:text-textSub transition-all cursor-pointer"
+              className="p-2 border border-border rounded bg-surface text-textSub hover:text-textMain disabled:opacity-30 disabled:hover:text-textSub transition-all cursor-pointer"
               aria-label="Página siguiente"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
@@ -262,7 +262,7 @@ export default function ProjectsGrid() {
               <button
                 ref={closeButtonRef}
                 onClick={closeModal}
-                className="absolute top-4 right-4 p-1.5 rounded-lg bg-background border border-border text-textSub hover:text-white transition-all focus:outline-none focus:ring-2 focus:ring-accentBlue"
+                className="absolute top-4 right-4 p-1.5 rounded-lg bg-background border border-border text-textSub hover:text-textMain transition-all focus:outline-none focus:ring-2 focus:ring-accentBlue"
                 aria-label="Cerrar detalles de caso de estudio"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
@@ -274,7 +274,7 @@ export default function ProjectsGrid() {
                   <span className="px-2 py-0.5 text-[10px] font-bold font-mono text-accentCyan bg-accentCyan/10 border border-accentCyan/20 rounded-full uppercase">
                     {selectedProject.status}
                   </span>
-                  <h3 id="modal-title" className="text-xl sm:text-2xl font-bold text-white mt-3">{selectedProject.title}</h3>
+                  <h3 id="modal-title" className="text-xl sm:text-2xl font-bold text-textMain mt-3">{selectedProject.title}</h3>
                   <p className="text-xs font-mono text-accentBlue mt-1">Lanzamiento: {selectedProject.date}</p>
                 </div>
 
@@ -292,7 +292,7 @@ export default function ProjectsGrid() {
                   <h4 className="text-xs font-mono font-bold text-textSub uppercase tracking-wider">Stack Utilizado</h4>
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {selectedProject.stack.map((s) => (
-                      <span key={s} className="px-2.5 py-1 text-xs font-mono bg-background text-white border border-border rounded">
+                      <span key={s} className="px-2.5 py-1 text-xs font-mono bg-background text-textMain border border-border rounded">
                         {s}
                       </span>
                     ))}
@@ -305,7 +305,7 @@ export default function ProjectsGrid() {
                     href={selectedProject.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 py-2 border border-border text-textSub hover:text-white rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors focus:outline-none focus:ring-1 focus:ring-accentBlue"
+                    className="px-4 py-2 border border-border text-textSub hover:text-textMain rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors focus:outline-none focus:ring-1 focus:ring-accentBlue"
                   >
                     Ver en GitHub
                   </a>

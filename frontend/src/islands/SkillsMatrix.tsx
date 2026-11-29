@@ -254,7 +254,7 @@ export default function SkillsMatrix() {
                placeholder={t.searchPlaceholder}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full px-4 py-2.5 bg-background border border-border text-sm text-white rounded-lg focus:outline-none focus:border-accentBlue focus:ring-1 focus:ring-accentBlue transition-all"
+              className="w-full px-4 py-2.5 bg-background border border-border text-sm text-textMain rounded-lg focus:outline-none focus:border-accentBlue focus:ring-1 focus:ring-accentBlue transition-all"
             />
             <span className="absolute right-3.5 top-3 text-textSub">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -268,7 +268,7 @@ export default function SkillsMatrix() {
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 text-xs font-mono font-bold rounded-full border transition-all duration-200 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-accentBlue ${selectedCategory === cat ? 'bg-accentBlue border-accentBlue text-white' : 'bg-surface border-border text-textSub hover:text-white hover:border-textSub'}`}
+              className={`px-4 py-2 text-xs font-mono font-bold rounded-full border transition-all duration-200 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-accentBlue ${selectedCategory === cat ? 'bg-accentBlue border-accentBlue text-textMain' : 'bg-surface border-border text-textSub hover:text-textMain hover:border-textSub'}`}
             >
               {cat.toUpperCase()}
             </button>
@@ -287,7 +287,7 @@ export default function SkillsMatrix() {
                   className={`glass-card rounded-xl p-5 flex gap-4 transition-all duration-300 relative group cursor-pointer ${hoveredTech?.id === tech.id ? 'border-accentBlue ring-1 ring-accentBlue/25 bg-surface/85' : 'border-border'}`}
                 >
                   {/* Technology Logo Icon */}
-                  <div className="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-lg bg-background text-textSub group-hover:text-white transition-colors duration-300" style={{ color: tech.color }}>
+                  <div className="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-lg bg-background text-textSub group-hover:text-textMain transition-colors duration-300" style={{ color: tech.color }}>
                     {TECH_ICONS[tech.id] || <DefaultTechIcon />}
                   </div>
 

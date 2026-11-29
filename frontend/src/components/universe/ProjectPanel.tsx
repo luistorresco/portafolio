@@ -97,11 +97,11 @@ export default function ProjectPanel({
             </p>
             <h3
               id="universe-panel-title"
-              className="truncate text-xl font-extrabold tracking-tight text-white"
+              className="truncate text-xl font-extrabold tracking-tight text-textMain"
             >
               {technology.name}
             </h3>
-            <p className="mt-1 font-mono text-[11px] text-white/45">
+            <p className="mt-1 font-mono text-[11px] text-textMain/45">
               {projects.length} {projects.length === 1 ? 'proyecto' : 'proyectos'}
             </p>
           </div>
@@ -111,7 +111,7 @@ export default function ProjectPanel({
             type="button"
             onClick={onClose}
             aria-label="Cerrar panel"
-            className="rounded-lg border border-white/10 p-2 text-white/60 transition-colors hover:border-white/25 hover:text-white focus:outline-none focus:ring-2 focus:ring-cyan-400"
+            className="rounded-lg border border-white/10 p-2 text-textMain/60 transition-colors hover:border-white/25 hover:text-textMain focus:outline-none focus:ring-2 focus:ring-cyan-400"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18" />
@@ -121,14 +121,14 @@ export default function ProjectPanel({
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto p-5">
-          <p data-panel-reveal className="text-sm leading-relaxed text-white/60">
+          <p data-panel-reveal className="text-sm leading-relaxed text-textMain/60">
             {technology.description}
           </p>
 
           {projects.length > 0 ? (
             <div data-panel-reveal className="mt-5">
               <div className="mb-3 flex items-center justify-between">
-                <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">
+                <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-textMain/40">
                   Proyectos con {technology.name}
                 </h4>
                 <div className="flex gap-1.5">
@@ -136,7 +136,7 @@ export default function ProjectPanel({
                     type="button"
                     onClick={() => scrollByCard(-1)}
                     aria-label="Proyecto anterior"
-                    className="rounded-md border border-white/10 p-1.5 text-white/60 transition-colors hover:border-cyan-400/50 hover:text-cyan-300 focus:outline-none focus:ring-1 focus:ring-cyan-400"
+                    className="rounded-md border border-white/10 p-1.5 text-textMain/60 transition-colors hover:border-cyan-400/50 hover:text-cyan-300 focus:outline-none focus:ring-1 focus:ring-cyan-400"
                   >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
                       <polyline points="15 18 9 12 15 6" />
@@ -146,7 +146,7 @@ export default function ProjectPanel({
                     type="button"
                     onClick={() => scrollByCard(1)}
                     aria-label="Proyecto siguiente"
-                    className="rounded-md border border-white/10 p-1.5 text-white/60 transition-colors hover:border-cyan-400/50 hover:text-cyan-300 focus:outline-none focus:ring-1 focus:ring-cyan-400"
+                    className="rounded-md border border-white/10 p-1.5 text-textMain/60 transition-colors hover:border-cyan-400/50 hover:text-cyan-300 focus:outline-none focus:ring-1 focus:ring-cyan-400"
                   >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
                       <polyline points="9 18 15 12 9 6" />
@@ -178,13 +178,13 @@ export default function ProjectPanel({
               data-panel-reveal
               className="mt-6 flex flex-col items-center gap-3 rounded-xl border border-dashed border-white/10 px-6 py-12 text-center"
             >
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-white/25" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-textMain/25" aria-hidden="true">
                 <path d="M3 7h18M3 12h18M3 17h10" strokeLinecap="round" />
               </svg>
-              <p className="text-sm text-white/55">
+              <p className="text-sm text-textMain/55">
                 Todavía no hay proyectos públicos con {technology.name}.
               </p>
-              <p className="font-mono text-[11px] uppercase tracking-widest text-white/25">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-textMain/25">
                 Estado vacío
               </p>
             </div>

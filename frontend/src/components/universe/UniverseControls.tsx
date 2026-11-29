@@ -24,7 +24,7 @@ export default function UniverseControls({
         <button
           type="button"
           onClick={onToggleMotion}
-          className="pointer-events-auto rounded-lg border border-white/10 bg-black/40 px-3 py-2 font-mono text-[10px] uppercase tracking-widest text-white/50 backdrop-blur-md transition-colors hover:border-cyan-400/40 hover:text-cyan-300 focus:outline-none focus:ring-1 focus:ring-cyan-400"
+          className="pointer-events-auto rounded-lg border border-white/10 bg-black/40 px-3 py-2 font-mono text-[10px] uppercase tracking-widest text-textMain/50 backdrop-blur-md transition-colors hover:border-cyan-400/40 hover:text-cyan-300 focus:outline-none focus:ring-1 focus:ring-cyan-400"
           aria-pressed={reducedMotion}
         >
           {reducedMotion ? 'Movimiento reducido' : 'Movimiento activo'}
@@ -33,7 +33,7 @@ export default function UniverseControls({
         <button
           type="button"
           onClick={onReset}
-          className="pointer-events-auto rounded-lg border border-white/10 bg-black/40 px-3 py-2 font-mono text-[10px] uppercase tracking-widest text-white/50 backdrop-blur-md transition-colors hover:border-cyan-400/40 hover:text-cyan-300 focus:outline-none focus:ring-1 focus:ring-cyan-400"
+          className="pointer-events-auto rounded-lg border border-white/10 bg-black/40 px-3 py-2 font-mono text-[10px] uppercase tracking-widest text-textMain/50 backdrop-blur-md transition-colors hover:border-cyan-400/40 hover:text-cyan-300 focus:outline-none focus:ring-1 focus:ring-cyan-400"
         >
           Reiniciar vista
         </button>
@@ -47,20 +47,20 @@ export default function UniverseControls({
                 <TechIcon icon={activeTech.icon} color={activeTech.color} size={22} />
               </span>
               <span className="flex flex-col">
-                <span className="text-xs font-semibold text-white">{activeTech.name}</span>
+                <span className="text-xs font-semibold text-textMain">{activeTech.name}</span>
                 <span className="font-mono text-[10px] uppercase tracking-widest text-cyan-300/70">
                   {selectedTech ? 'En foco' : 'Clic para explorar'}
                 </span>
               </span>
             </div>
           ) : (
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/25">
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-textMain/25">
               Explora los planetas tecnológicos
             </span>
           )}
         </div>
 
-        <p className="hidden max-w-xs text-right font-mono text-[10px] uppercase leading-relaxed tracking-widest text-white/25 md:block">
+        <p className="hidden max-w-xs text-right font-mono text-[10px] uppercase leading-relaxed tracking-widest text-textMain/25 md:block">
           Arrastra para mirar · selecciona una tecnología
         </p>
       </div>
