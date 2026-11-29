@@ -124,6 +124,16 @@ import StatsCounter from '../islands/StatsCounter';
   </div>
 </section>
 
+<!--
+  ⚠️ BLOQUE OPCIONAL — Métricas del portafolio (stats.json).
+  Visible a petición del usuario. Para ocultarlo/eliminarlo, basta con
+  quitar este <div data-portfolio-block="stats"> completo (o ponerle
+  `hidden` al div). Está aislado del resto del Hero a propósito.
+-->
+<div data-portfolio-block="stats" id="stats-counter-block">
+  <StatsCounter client:visible />
+</div>
+
 <!-- Animated Gradient Background CSS Helper -->
 <style>
   @keyframes gradient {

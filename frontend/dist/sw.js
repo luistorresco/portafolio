@@ -1,4 +1,4 @@
-const CACHE_NAME = 'devops-portfolio-v1';
+const CACHE_NAME = 'devops-portfolio-v2';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -34,11 +34,11 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   // Only cache GET requests
   if (event.request.method !== 'GET') return;
-  
-  // Skip API requests to backend
-  if (event.request.url.includes('/api/')) {
-    return;
-  }
+
+  // The Cache API only accepts http(s) requests (browser extensions use
+  // chrome-extension:// URLs, which would throw on cache.put).
+  const url = new URL(event.request.url);
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {

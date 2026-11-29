@@ -1,13 +1,5 @@
-import React, { useState, useEffect } from 'react';
-
-interface Technology {
-  id: string;
-  name: string;
-  category: string;
-  level: number;
-  description: string;
-  color: string;
-}
+import React, { useState } from 'react';
+import { getTechnologies, type Technology } from '../lib/portfolioData.js';
 
 // Inline Technical SVG Logos Map for visual excellence
 const TECH_ICONS: Record<string, React.ReactNode> = {
@@ -180,33 +172,12 @@ const CATEGORIES = [
 ];
 
 export default function SkillsMatrix() {
-  const [technologies, setTechnologies] = useState<Technology[]>([]);
+  const technologies = getTechnologies();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
-  const [loading, setLoading] = useState(true);
-  const [hoveredTech, setHoveredTech] = useState<Technology | null>(null);
-
-  useEffect(() => {
-    // Determine API origin dynamically
-    const origin = typeof window !== 'undefined' && window.location.hostname === 'localhost' 
-      ? 'http://localhost:3001' 
-      : '';
-
-    fetch(`${origin}/api/technologies`)
-      .then((res) => res.json())
-      .then((data: Technology[]) => {
-        setTechnologies(data);
-        setLoading(false);
-        if (data.length > 0) {
-          // Set initial hovered technology for the radial chart
-          setHoveredTech(data[0]);
-        }
-      })
-      .catch((err) => {
-        console.error('Failed to load technologies:', err);
-        setLoading(false);
-      });
-  }, []);
+  const [hoveredTech, setHoveredTech] = useState<Technology | null>(
+    () => technologies[0] ?? null
+  );
 
   // Filter skills
   const filteredTech = technologies.filter((tech) => {
@@ -280,18 +251,7 @@ export default function SkillsMatrix() {
           
           {/* Left Grid: Technologies Cards */}
           <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {loading ? (
-              // Skeleton loaders
-              Array.from({ length: 6 }).map((_, idx) => (
-                <div key={idx} className="glass-card rounded-xl p-5 border border-border animate-pulse flex gap-4">
-                  <div className="w-12 h-12 bg-border rounded-lg"></div>
-                  <div className="flex-1 space-y-3">
-                    <div className="h-4 bg-border rounded w-1/3"></div>
-                    <div className="h-3 bg-border rounded w-5/6"></div>
-                  </div>
-                </div>
-              ))
-            ) : filteredTech.length > 0 ? (
+            {filteredTech.length > 0 ? (
               filteredTech.map((tech) => (
                 <div
                   key={tech.id}

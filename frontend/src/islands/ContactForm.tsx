@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
 
+const CONTACT_EMAIL = 'l.torres@devops.com';
+
 interface ValidationErrors {
   name?: string;
   email?: string;
@@ -17,7 +19,6 @@ export default function ContactForm() {
   });
 
   const [errors, setErrors] = useState<ValidationErrors>({});
-  const [submitting, setSubmitting] = useState(false);
   
   // Toast Alert Notification state
   const [toast, setToast] = useState<{
@@ -72,75 +73,54 @@ export default function ContactForm() {
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
 
-    setSubmitting(true);
-    
-    // Determine API origin dynamically
-    const origin = typeof window !== 'undefined' && window.location.hostname === 'localhost' 
-      ? 'http://localhost:3001' 
-      : '';
+    // The site is fully static: compose the message and hand it to the
+    // visitor's mail client instead of posting to a backend.
+    const subject = `Contacto desde el portafolio — ${formData.name}`;
+    const body = [
+      `Nombre: ${formData.name}`,
+      `Correo: ${formData.email}`,
+      formData.company.trim() ? `Empresa: ${formData.company}` : null,
+      '',
+      formData.message,
+    ]
+      .filter((line): line is string => line !== null)
+      .join('\n');
 
-    try {
-      const response = await fetch(`${origin}/api/contact`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(formData)
-      });
+    const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
 
-      const result = await response.json();
+    window.location.href = mailto;
 
-      if (!response.ok) {
-        if (result.errors) {
-          const apiErrors: ValidationErrors = {};
-          result.errors.forEach((err: { field: string; message: string }) => {
-            apiErrors[err.field as keyof ValidationErrors] = err.message;
-          });
-          setErrors(apiErrors);
-          throw new Error('Datos de formulario inválidos');
-        }
-        throw new Error(result.message || 'Error al enviar el formulario');
-      }
+    setToast({
+      show: true,
+      type: 'success',
+      message: 'Se abrió tu cliente de correo con el mensaje listo para enviar.',
+    });
 
-      // Success
-      setToast({
-        show: true,
-        type: 'success',
-        message: result.message || '¡Mensaje enviado con éxito!'
-      });
+    // Confetti burst
+    confetti({
+      particleCount: 100,
+      spread: 70,
+      origin: { y: 0.8 }
+    });
 
-      // Confetti burst
-      confetti({
-        particleCount: 100,
-        spread: 70,
-        origin: { y: 0.8 }
-      });
+    // Clear Form
+    setFormData({
+      name: '',
+      email: '',
+      company: '',
+      message: ''
+    });
 
-      // Clear Form
-      setFormData({
-        name: '',
-        email: '',
-        company: '',
-        message: ''
-      });
-
-    } catch (err: any) {
-      setToast({
-        show: true,
-        type: 'error',
-        message: err.message || 'Error de red. Por favor, intente de nuevo.'
-      });
-    } finally {
-      setSubmitting(false);
-      // Auto close toast after 5 seconds
-      setTimeout(() => {
-        setToast((prev) => ({ ...prev, show: false }));
-      }, 5000);
-    }
+    // Auto close toast after 6 seconds
+    setTimeout(() => {
+      setToast((prev) => ({ ...prev, show: false }));
+    }, 6000);
   };
 
   return (
@@ -239,23 +219,10 @@ export default function ContactForm() {
             <div className="pt-2">
               <button
                 type="submit"
-                disabled={submitting}
-                className="w-full py-4 bg-accentBlue text-white font-bold rounded-lg hover:scale-[1.01] hover:bg-accentBlue/90 active:scale-[0.99] transition-all disabled:opacity-50 disabled:hover:scale-100 flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-accentCyan"
+                className="w-full py-4 bg-accentBlue text-white font-bold rounded-lg hover:scale-[1.01] hover:bg-accentBlue/90 active:scale-[0.99] transition-all flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-accentCyan"
               >
-                {submitting ? (
-                  <>
-                    <svg className="animate-spin h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
-                    ENVIANDO MENSAJE...
-                  </>
-                ) : (
-                  <>
-                    ENVIAR CONSULTA
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                  </>
-                )}
+                ENVIAR CONSULTA
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
               </button>
             </div>
 

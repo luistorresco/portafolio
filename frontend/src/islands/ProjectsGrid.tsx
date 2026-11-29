@@ -1,20 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-
-interface Project {
-  id: string;
-  title: string;
-  description: string;
-  stack: string[];
-  github: string;
-  demo: string | null;
-  status: string;
-  date: string;
-  details: string;
-}
+import { getProjects, type Project } from '../lib/portfolioData.js';
 
 export default function ProjectsGrid() {
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState(true);
+  const projects = getProjects();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTag, setSelectedTag] = useState('All');
   const [sortBy, setSortBy] = useState('newest');
@@ -24,24 +12,6 @@ export default function ProjectsGrid() {
   const itemsPerPage = 6;
   const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    // Determine API origin dynamically
-    const origin = typeof window !== 'undefined' && window.location.hostname === 'localhost' 
-      ? 'http://localhost:3001' 
-      : '';
-      
-    fetch(`${origin}/api/projects`)
-      .then((res) => res.json())
-      .then((data: Project[]) => {
-        setProjects(data);
-        setLoading(false);
-      })
-      .catch((err) => {
-        console.error('Failed to load projects:', err);
-        setLoading(false);
-      });
-  }, []);
 
   // Keyboard accessibility controls for detail Modal
   useEffect(() => {
@@ -155,19 +125,7 @@ export default function ProjectsGrid() {
 
         {/* Grid Cards Container */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {loading ? (
-            // Loading Skeletons
-            Array.from({ length: 3 }).map((_, idx) => (
-              <div key={idx} className="glass-card rounded-xl overflow-hidden border border-border animate-pulse flex flex-col h-[380px]">
-                <div className="h-44 bg-border w-full"></div>
-                <div className="p-6 flex-grow space-y-4">
-                  <div className="h-4 bg-border rounded w-1/3"></div>
-                  <div className="h-6 bg-border rounded w-2/3"></div>
-                  <div className="h-4 bg-border rounded w-full"></div>
-                </div>
-              </div>
-            ))
-          ) : paginatedProjects.length > 0 ? (
+          {paginatedProjects.length > 0 ? (
             paginatedProjects.map((project) => (
               <div key={project.id} className="glass-card rounded-xl overflow-hidden border border-border flex flex-col h-[400px] group">
                 {/* Visual Header */}
@@ -258,7 +216,7 @@ export default function ProjectsGrid() {
         </div>
 
         {/* Pagination Controls */}
-        {!loading && totalPages > 1 && (
+        {totalPages > 1 && (
           <div className="flex justify-center items-center gap-3 mt-10">
             <button
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}

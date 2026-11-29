@@ -25,47 +25,23 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     container_name: portfolio-frontend
-    depends_on:
-      - backend
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.frontend.rule=Host(`luistorres.dev`)"
       - "traefik.http.routers.frontend.entrypoints=websecure"
       - "traefik.http.routers.frontend.tls.certresolver=myresolver"
-      
+
       # HTTP -> HTTPS Redirect
       - "traefik.http.routers.frontend-http.rule=Host(`luistorres.dev`)"
       - "traefik.http.routers.frontend-http.entrypoints=web"
       - "traefik.http.routers.frontend-http.middlewares=redirect-to-https"
-      
+
       # Security Middlewares
       - "traefik.http.routers.frontend.middlewares=secHeaders"
       - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
       - "traefik.http.middlewares.secHeaders.headers.customresponseheaders.X-Frame-Options=DENY"
       - "traefik.http.middlewares.secHeaders.headers.customresponseheaders.X-Content-Type-Options=nosniff"
       - "traefik.http.middlewares.secHeaders.headers.customresponseheaders.X-XSS-Protection=1; mode=block"
-    restart: always
-
-  backend:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
-    container_name: portfolio-backend
-    environment:
-      - PORT=3001
-      - NODE_ENV=production
-      - CORS_ORIGIN=https://luistorres.dev
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.backend.rule=Host(`luistorres.dev`) && (PathPrefix(`/api`) || PathPrefix(`/health`))"
-      - "traefik.http.routers.backend.entrypoints=websecure"
-      - "traefik.http.routers.backend.tls.certresolver=myresolver"
-      - "traefik.http.services.backend.loadbalancer.server.port=3001"
-      
-      # HTTP -> HTTPS Redirect for API paths
-      - "traefik.http.routers.backend-http.rule=Host(`luistorres.dev`) && (PathPrefix(`/api`) || PathPrefix(`/health`))"
-      - "traefik.http.routers.backend-http.entrypoints=web"
-      - "traefik.http.routers.backend-http.middlewares=redirect-to-https"
     restart: always
 
 volumes:

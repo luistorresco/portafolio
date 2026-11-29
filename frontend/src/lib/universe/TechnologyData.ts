@@ -40,6 +40,7 @@ import {
   siWordpress,
 } from 'simple-icons';
 import { CUSTOM_ICONS, FALLBACK_ICON, type CustomIcon } from './customIcons.js';
+import { getUniverse } from '../portfolioData.js';
 
 export interface UniverseTechnology {
   id: string;
@@ -163,23 +164,12 @@ export function isPlaceholderDemo(demo: string | null | undefined): boolean {
   return PLACEHOLDER_DEMO_PATTERN.test(demo);
 }
 
-export function getApiOrigin(): string {
-  if (typeof window === 'undefined') return '';
-  const { hostname, protocol } = window.location;
-  const isLocal =
-    hostname === 'localhost' ||
-    hostname === '127.0.0.1' ||
-    hostname.endsWith('.localhost');
-  return isLocal ? `${protocol}//${hostname}:3001` : '';
-}
-
 export async function fetchUniverse(signal?: AbortSignal): Promise<UniverseData> {
-  const origin = getApiOrigin();
-  const response = await fetch(`${origin}/api/universe`, { signal });
-  if (!response.ok) {
-    throw new Error(`No se pudo cargar el universo (${response.status})`);
+  if (signal?.aborted) {
+    throw new DOMException('Aborted', 'AbortError');
   }
-  const data = (await response.json()) as UniverseData;
+
+  const data = getUniverse();
 
   return {
     technologies: data.technologies ?? [],

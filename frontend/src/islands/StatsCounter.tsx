@@ -1,12 +1,5 @@
 import React, { useState, useEffect } from 'react';
-
-interface Stats {
-  completedProjects: number;
-  masteredTechnologies: number;
-  deployedServices: number;
-  yearsOfExperience: number;
-  automatedTasks: number;
-}
+import { getStats } from '../lib/portfolioData.js';
 
 interface StatItemProps {
   label: string;
@@ -44,43 +37,7 @@ function AnimateNumber({ targetValue, duration = 1200 }: { targetValue: number; 
 }
 
 export default function StatsCounter() {
-  const [stats, setStats] = useState<Stats | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    // Determine API origin dynamically
-    const origin = typeof window !== 'undefined' && window.location.hostname === 'localhost' 
-      ? 'http://localhost:3001' 
-      : '';
-
-    fetch(`${origin}/api/stats`)
-      .then((res) => res.json())
-      .then((data: Stats) => {
-        setStats(data);
-        setLoading(false);
-      })
-      .catch((err) => {
-        console.error('Failed to load stats:', err);
-        setLoading(false);
-      });
-  }, []);
-
-  if (loading || !stats) {
-    return (
-      <section className="py-12 bg-surface border-y border-border">
-        <div className="max-w-container-max mx-auto px-gutter">
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-6 text-center animate-pulse">
-            {Array.from({ length: 5 }).map((_, idx) => (
-              <div key={idx} className="space-y-2">
-                <div className="h-10 bg-border rounded mx-auto w-16"></div>
-                <div className="h-4 bg-border rounded mx-auto w-24"></div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    );
-  }
+  const stats = getStats();
 
   const statItems = [
     { label: 'Años de Experiencia', value: stats.yearsOfExperience, suffix: '+' },
