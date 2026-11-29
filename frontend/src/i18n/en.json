@@ -26,6 +26,24 @@
       "downloadCV": "Download CV",
       "viewProjects": "View projects",
       "contact": "Contact me"
+    },
+    "terminal": {
+      "user": "guest@luistorres:~$",
+      "curl": "curl -s https://api.luistorres.dev/stats",
+      "dockerService": "docker service ls",
+      "output": {
+        "uptime": "uptime_maintained",
+        "deployments": "active_deployments",
+        "orchestration": "orchestration",
+        "gateway": "gateway",
+        "monitoring": "monitoring"
+      },
+      "table": {
+        "id": "ID",
+        "name": "NAME",
+        "replicas": "REPLICAS",
+        "image": "IMAGE"
+      }
     }
   },
   "about": {
@@ -42,7 +60,10 @@
     "heading": "A universe built with technology.",
     "description": "Explore the tools, languages and technologies that are part of my software development experience.",
     "instruction": "Select a technology to discover the projects I have built with it.",
-    "noscript": "The technology universe is an interactive 3D experience. Enable JavaScript to explore it, or check the skills section for the full list."
+    "noscript": "The technology universe is an interactive 3D experience. Enable JavaScript to explore it, or check the skills section for the full list.",
+    "loading": "Loading universe",
+    "error": "Could not load technology universe.",
+    "checkServer": "Check that the server is available"
   },
   "skills": {
     "badge": "TECHNOLOGIES",
@@ -81,7 +102,9 @@
       "detailsLabel": "Details",
       "stackLabel": "Tech Stack",
       "btnGithub": "View on GitHub",
-      "btnDemo": "View Demo"
+      "btnDemo": "View Demo",
+      "status": "Status",
+      "releaseDate": "Release date"
     }
   },
   "contact": {
@@ -133,5 +156,47 @@
   },
   "stats": {
     "labels": ["Years of Experience", "Completed Projects", "Technologies Mastered", "Deployed Services", "Automations"]
+  },
+  "universeControls": {
+    "motionActive": "Active motion",
+    "motionReduced": "Reduced motion",
+    "resetView": "Reset view",
+    "explore": "Explore technology planets",
+    "dragSelect": "Drag to look · select a technology",
+    "clickToExplore": "Click to explore",
+    "inFocus": "In focus"
+  },
+  "projectPanel": {
+    "close": "Close projects panel",
+    "projectsWith": "Projects with {name}",
+    "previousProject": "Previous project",
+    "nextProject": "Next project",
+    "noProjects": "No public projects yet with {name}.",
+    "emptyState": "Empty state",
+    "closePanel": "Close panel"
+  },
+  "projectCard": {
+    "github": "GitHub",
+    "demo": "Demo",
+    "ariaGithub": "{title} code on GitHub",
+    "ariaDemo": "Online demo of {title}"
+  },
+  "techCategories": {
+    "containers": "Containers",
+    "reverseProxy": "Reverse Proxy",
+    "cloudNetworking": "Cloud & Networking",
+    "databases": "Databases",
+    "messagingStorage": "Messaging & Storage",
+    "automation": "Automation",
+    "monitoring": "Monitoring",
+    "backend": "Backend",
+    "frontend": "Frontend",
+    "operatingSystems": "Operating Systems",
+    "languages": "Languages",
+    "frameworksDev": "Frameworks & Dev",
+    "devopsInfra": "DevOps & Infra",
+    "cloudMonitoring": "Cloud & Monitoring",
+    "databasesSecurity": "Databases & Security",
+    "automationPlatforms": "Automation & Platforms"
   }
 }

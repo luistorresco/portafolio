@@ -26,6 +26,24 @@
       "downloadCV": "Descargar CV",
       "viewProjects": "Ver proyectos",
       "contact": "Contactarme"
+    },
+    "terminal": {
+      "user": "guest@luistorres:~$",
+      "curl": "curl -s https://api.luistorres.dev/stats",
+      "dockerService": "docker service ls",
+      "output": {
+        "uptime": "uptime_maintained",
+        "deployments": "active_deployments",
+        "orchestration": "orchestration",
+        "gateway": "gateway",
+        "monitoring": "monitoring"
+      },
+      "table": {
+        "id": "ID",
+        "name": "NAME",
+        "replicas": "REPLICAS",
+        "image": "IMAGE"
+      }
     }
   },
   "about": {
@@ -42,7 +60,10 @@
     "heading": "Un universo construido con tecnología.",
     "description": "Explora las herramientas, lenguajes y tecnologías que forman parte de mi experiencia desarrollando software.",
     "instruction": "Selecciona una tecnología para descubrir los proyectos que he construido con ella.",
-    "noscript": "El universo tecnológico es una experiencia 3D interactiva. Activa JavaScript para explorarlo, o consulta la sección de habilidades para ver el listado completo."
+    "noscript": "El universo tecnológico es una experiencia 3D interactiva. Activa JavaScript para explorarlo, o consulta la sección de habilidades para ver el listado completo.",
+    "loading": "Cargando universo",
+    "error": "No se pudo cargar el universo tecnológico.",
+    "checkServer": "Comprueba que el servidor esté disponible"
   },
   "skills": {
     "badge": "TECNOLOGÍAS",
@@ -65,7 +86,7 @@
       "oldest": "Más antiguos",
       "alpha": "A-Z"
     },
-    "tagFilter": { "all": "ALL" },
+    "tagFilter": { "all": "TODOS" },
     "emptyState": "No se encontraron proyectos con los criterios de búsqueda.",
     "card": {
       "caseStudy": "CASO DE ESTUDIO"
@@ -81,7 +102,9 @@
       "detailsLabel": "Detalles",
       "stackLabel": "Stack Utilizado",
       "btnGithub": "Ver en GitHub",
-      "btnDemo": "Ver Demo"
+      "btnDemo": "Ver Demo",
+      "status": "Estado",
+      "releaseDate": "Lanzamiento"
     }
   },
   "contact": {
@@ -133,5 +156,47 @@
   },
   "stats": {
     "labels": ["Años de Experiencia", "Proyectos Completados", "Tecnologías Dominadas", "Servicios Desplegados", "Automatizaciones"]
+  },
+  "universeControls": {
+    "motionActive": "Movimiento activo",
+    "motionReduced": "Movimiento reducido",
+    "resetView": "Reiniciar vista",
+    "explore": "Explora los planetas tecnológicos",
+    "dragSelect": "Arrastra para mirar · selecciona una tecnología",
+    "clickToExplore": "Clic para explorar",
+    "inFocus": "En foco"
+  },
+  "projectPanel": {
+    "close": "Cerrar panel de proyectos",
+    "projectsWith": "Proyectos con {name}",
+    "previousProject": "Proyecto anterior",
+    "nextProject": "Proyecto siguiente",
+    "noProjects": "Todavía no hay proyectos públicos con {name}.",
+    "emptyState": "Estado vacío",
+    "closePanel": "Cerrar panel"
+  },
+  "projectCard": {
+    "github": "GitHub",
+    "demo": "Demo",
+    "ariaGithub": "Código de {title} en GitHub",
+    "ariaDemo": "Demo online de {title}"
+  },
+  "techCategories": {
+    "containers": "Contenedores",
+    "reverseProxy": "Reverse Proxy",
+    "cloudNetworking": "Cloud & Networking",
+    "databases": "Bases de Datos",
+    "messagingStorage": "Messaging & Storage",
+    "automation": "Automatización",
+    "monitoring": "Monitoring",
+    "backend": "Backend",
+    "frontend": "Frontend",
+    "operatingSystems": "Operating Systems",
+    "languages": "Lenguajes",
+    "frameworksDev": "Frameworks & Dev",
+    "devopsInfra": "DevOps & Infra",
+    "cloudMonitoring": "Cloud & Monitorización",
+    "databasesSecurity": "Bases de Datos & Seguridad",
+    "automationPlatforms": "Automatización & Plataformas"
   }
 }

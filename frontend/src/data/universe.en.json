@@ -1,0 +1,501 @@
+{
+  "technologies": [
+    {
+      "id": "java",
+      "name": "Java",
+      "category": "Languages",
+      "description": "General-purpose object-oriented language, foundation of enterprise applications and high-performance services on the JVM.",
+      "color": "#007396",
+      "icon": "siOpenjdk",
+      "aliases": ["Java"]
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "category": "Languages",
+      "description": "High-level language used for automation, scripting, data analysis, and backend services.",
+      "color": "#3776AB",
+      "icon": "siPython",
+      "aliases": ["Python"],
+      "featured": true
+    },
+    {
+      "id": "php",
+      "name": "PHP",
+      "category": "Languages",
+      "description": "Server-side scripting language widely used in CMS and web applications.",
+      "color": "#777BB4",
+      "icon": "siPhp",
+      "aliases": ["PHP"]
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "category": "Languages",
+      "description": "Scripting language for front-end and back-end with Node.js, and core of the interactive web.",
+      "color": "#F7DF1E",
+      "icon": "siJavascript",
+      "aliases": ["JavaScript", "JS"]
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "category": "Languages",
+      "description": "Typed superset of JavaScript that adds static types and improves code safety.",
+      "color": "#3178C6",
+      "icon": "siTypescript",
+      "aliases": ["TypeScript", "TS"]
+    },
+    {
+      "id": "kotlin",
+      "name": "Kotlin",
+      "category": "Languages",
+      "description": "Modern JVM language, interoperable with Java, adopted in Android and multiplatform development.",
+      "color": "#7F52FF",
+      "icon": "siKotlin",
+      "aliases": ["Kotlin"]
+    },
+    {
+      "id": "dart",
+      "name": "Dart",
+      "category": "Languages",
+      "description": "UI-optimized language, foundation of Flutter, with JIT and AOT compilation.",
+      "color": "#0175C2",
+      "icon": "siDart",
+      "aliases": ["Dart"]
+    },
+    {
+      "id": "bash",
+      "name": "Bash",
+      "category": "Languages",
+      "description": "Unix shell for task automation, infrastructure scripting, and system administration.",
+      "color": "#4EAA25",
+      "icon": "siGnubash",
+      "aliases": ["Bash", "Shell"]
+    },
+    {
+      "id": "spring-boot",
+      "name": "Spring Boot",
+      "category": "Frameworks & Dev",
+      "description": "Java framework for creating standalone applications and microservices with simplified configuration.",
+      "color": "#6DB33F",
+      "icon": "siSpringboot",
+      "aliases": ["Spring Boot", "Spring"]
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI",
+      "category": "Frameworks & Dev",
+      "description": "Asynchronous, typed Python web framework for building high-performance APIs.",
+      "color": "#009688",
+      "icon": "siFastapi",
+      "aliases": ["FastAPI"]
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "category": "Frameworks & Dev",
+      "description": "Component-based UI library for building interactive interfaces.",
+      "color": "#61DAFB",
+      "icon": "siReact",
+      "aliases": ["React"],
+      "featured": true
+    },
+    {
+      "id": "react-native",
+      "name": "React Native",
+      "category": "Frameworks & Dev",
+      "description": "Framework for building native mobile apps with React and JavaScript/TypeScript.",
+      "color": "#61DAFB",
+      "icon": "custom:react-native",
+      "aliases": ["React Native"]
+    },
+    {
+      "id": "flutter",
+      "name": "Flutter",
+      "category": "Frameworks & Dev",
+      "description": "Google's multiplatform UI SDK for compiling mobile, web, and desktop applications.",
+      "color": "#02569B",
+      "icon": "siFlutter",
+      "aliases": ["Flutter"]
+    },
+    {
+      "id": "kotlin-multiplatform",
+      "name": "Kotlin Multiplatform",
+      "category": "Frameworks & Dev",
+      "description": "Kotlin's approach to sharing logic across platforms while keeping native UI.",
+      "color": "#7F52FF",
+      "icon": "custom:kotlin-multiplatform",
+      "aliases": ["Kotlin Multiplatform", "KMP"]
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "category": "Frameworks & Dev",
+      "description": "Server-side JavaScript runtime, event-oriented and asynchronous.",
+      "color": "#5FA04E",
+      "icon": "siNodedotjs",
+      "aliases": ["Node.js", "Node"],
+      "featured": true
+    },
+    {
+      "id": "tailwindcss",
+      "name": "Tailwind CSS",
+      "category": "Frameworks & Dev",
+      "description": "Utility-first CSS framework for building custom interfaces rapidly.",
+      "color": "#06B6D4",
+      "icon": "siTailwindcss",
+      "aliases": ["Tailwind CSS", "Tailwind"]
+    },
+    {
+      "id": "threejs",
+      "name": "Three.js",
+      "category": "Frameworks & Dev",
+      "description": "JavaScript library for rendering 3D graphics with WebGL in the browser.",
+      "color": "#E5E7EB",
+      "icon": "siThreedotjs",
+      "aliases": ["Three.js", "ThreeJS"],
+      "featured": true
+    },
+    {
+      "id": "pandas",
+      "name": "Pandas",
+      "category": "Frameworks & Dev",
+      "description": "Python library for tabular data structures and analysis.",
+      "color": "#150458",
+      "icon": "siPandas",
+      "aliases": ["Pandas"]
+    },
+    {
+      "id": "numpy",
+      "name": "NumPy",
+      "category": "Frameworks & Dev",
+      "description": "Fundamental Python library for numerical computing with multidimensional arrays.",
+      "color": "#013243",
+      "icon": "siNumpy",
+      "aliases": ["NumPy"]
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "category": "DevOps & Infra",
+      "description": "Containerization platform for packaging and deploying reproducible applications.",
+      "color": "#2496ED",
+      "icon": "siDocker",
+      "aliases": ["Docker"],
+      "featured": true
+    },
+    {
+      "id": "docker-compose",
+      "name": "Docker Compose",
+      "category": "DevOps & Infra",
+      "description": "Tool for defining and running multi-container applications with a YAML file.",
+      "color": "#2496ED",
+      "icon": "custom:docker-compose",
+      "aliases": ["Docker Compose", "Compose"]
+    },
+    {
+      "id": "docker-swarm",
+      "name": "Docker Swarm",
+      "category": "DevOps & Infra",
+      "description": "Docker's native orchestrator for highly available clusters.",
+      "color": "#2496ED",
+      "icon": "custom:docker-swarm",
+      "aliases": ["Docker Swarm", "Swarm"]
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "category": "DevOps & Infra",
+      "description": "Container orchestration system for automated deployments, scaling, and management.",
+      "color": "#326CE5",
+      "icon": "siKubernetes",
+      "aliases": ["Kubernetes", "K8s"],
+      "featured": true
+    },
+    {
+      "id": "jenkins",
+      "name": "Jenkins",
+      "category": "DevOps & Infra",
+      "description": "CI/CD automation server with pipelines and plugins.",
+      "color": "#D33833",
+      "icon": "siJenkins",
+      "aliases": ["Jenkins"]
+    },
+    {
+      "id": "dockploy",
+      "name": "Dockploy",
+      "category": "DevOps & Infra",
+      "description": "Self-hosted application deployment and management platform.",
+      "color": "#6366F1",
+      "icon": "custom:dockploy",
+      "aliases": ["Dockploy"]
+    },
+    {
+      "id": "portainer",
+      "name": "Portainer",
+      "category": "DevOps & Infra",
+      "description": "Visual administration panel for managing containers and services.",
+      "color": "#13BEF2",
+      "icon": "siPortainer",
+      "aliases": ["Portainer"]
+    },
+    {
+      "id": "proxmox",
+      "name": "Proxmox",
+      "category": "DevOps & Infra",
+      "description": "Open-source virtualization platform for virtual machines and containers.",
+      "color": "#E57000",
+      "icon": "siProxmox",
+      "aliases": ["Proxmox", "Proxmox VE"]
+    },
+    {
+      "id": "nginx-proxy-manager",
+      "name": "Nginx Proxy Manager",
+      "category": "DevOps & Infra",
+      "description": "Web-based reverse proxy manager based on Nginx.",
+      "color": "#00A98F",
+      "icon": "siNginxproxymanager",
+      "aliases": ["Nginx Proxy Manager", "NPM"]
+    },
+    {
+      "id": "linux",
+      "name": "Linux",
+      "category": "DevOps & Infra",
+      "description": "Kernel of free operating systems, foundation of servers and containers.",
+      "color": "#FCC624",
+      "icon": "siLinux",
+      "aliases": ["Linux"],
+      "featured": true
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "category": "DevOps & Infra",
+      "description": "Distributed version control system for managing code history.",
+      "color": "#F05032",
+      "icon": "siGit",
+      "aliases": ["Git"]
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "category": "DevOps & Infra",
+      "description": "Git repository hosting platform with collaboration and CI/CD.",
+      "color": "#FFFFFF",
+      "icon": "siGithub",
+      "aliases": ["GitHub"]
+    },
+    {
+      "id": "gitea",
+      "name": "Gitea",
+      "category": "DevOps & Infra",
+      "description": "Lightweight self-hosted Git hosting service.",
+      "color": "#609926",
+      "icon": "siGitea",
+      "aliases": ["Gitea"]
+    },
+    {
+      "id": "aws",
+      "name": "AWS",
+      "category": "Cloud & Monitoring",
+      "description": "Amazon's cloud services platform with compute, storage, and networking.",
+      "color": "#FF9900",
+      "icon": "custom:aws",
+      "aliases": ["AWS", "Amazon Web Services"],
+      "featured": true
+    },
+    {
+      "id": "gcp",
+      "name": "Google Cloud Platform",
+      "category": "Cloud & Monitoring",
+      "description": "Google Cloud's suite of cloud services.",
+      "color": "#4285F4",
+      "icon": "siGooglecloud",
+      "aliases": ["Google Cloud Platform", "GCP"]
+    },
+    {
+      "id": "azure",
+      "name": "Microsoft Azure",
+      "category": "Cloud & Monitoring",
+      "description": "Microsoft's cloud platform with compute, data, and integration services.",
+      "color": "#0078D4",
+      "icon": "custom:azure",
+      "aliases": ["Microsoft Azure", "Azure"]
+    },
+    {
+      "id": "prometheus",
+      "name": "Prometheus",
+      "category": "Cloud & Monitoring",
+      "description": "Monitoring and alerting system based on time-series metrics.",
+      "color": "#E6522C",
+      "icon": "siPrometheus",
+      "aliases": ["Prometheus"]
+    },
+    {
+      "id": "grafana",
+      "name": "Grafana",
+      "category": "Cloud & Monitoring",
+      "description": "Metrics and logs visualization and observability platform.",
+      "color": "#F46800",
+      "icon": "siGrafana",
+      "aliases": ["Grafana"]
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL",
+      "category": "Databases & Security",
+      "description": "Open-source relational database management system.",
+      "color": "#4479A1",
+      "icon": "siMysql",
+      "aliases": ["MySQL"]
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "category": "Databases & Security",
+      "description": "Advanced relational database with JSON support, transactions, and extensions.",
+      "color": "#4169E1",
+      "icon": "siPostgresql",
+      "aliases": ["PostgreSQL", "Postgres"],
+      "featured": true
+    },
+    {
+      "id": "redis",
+      "name": "Redis",
+      "category": "Databases & Security",
+      "description": "In-memory key-value store for caching and queues.",
+      "color": "#DC382D",
+      "icon": "siRedis",
+      "aliases": ["Redis"]
+    },
+    {
+      "id": "jwt",
+      "name": "JWT",
+      "category": "Databases & Security",
+      "description": "Token standard for securely transmitting information between parties.",
+      "color": "#D63AFF",
+      "icon": "siJsonwebtokens",
+      "aliases": ["JWT", "JSON Web Token"]
+    },
+    {
+      "id": "mosquitto",
+      "name": "Mosquitto",
+      "category": "Databases & Security",
+      "description": "Open-source MQTT message broker for IoT.",
+      "color": "#3660A0",
+      "icon": "siMqtt",
+      "aliases": ["Mosquitto", "Eclipse Mosquitto"]
+    },
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "category": "Automation & Platforms",
+      "description": "Self-hostable node-based workflow automation platform.",
+      "color": "#EA4B71",
+      "icon": "siN8n",
+      "aliases": ["n8n"],
+      "featured": true
+    },
+    {
+      "id": "chatwoot",
+      "name": "Chatwoot",
+      "category": "Automation & Platforms",
+      "description": "Open-source omnichannel customer support platform.",
+      "color": "#1F93FF",
+      "icon": "siChatwoot",
+      "aliases": ["Chatwoot"]
+    },
+    {
+      "id": "hermes",
+      "name": "Hermes",
+      "category": "Automation & Platforms",
+      "description": "React Native JavaScript engine for fast code execution.",
+      "color": "#6366F1",
+      "icon": "custom:hermes",
+      "aliases": ["Hermes"]
+    },
+    {
+      "id": "hermes-agent",
+      "name": "Hermes Agent",
+      "category": "Automation & Platforms",
+      "description": "Automation agent built on the Hermes ecosystem.",
+      "color": "#8B5CF6",
+      "icon": "custom:hermes-agent",
+      "aliases": ["Hermes Agent"]
+    },
+    {
+      "id": "wordpress",
+      "name": "WordPress",
+      "category": "Automation & Platforms",
+      "description": "Content management system (CMS) for creating sites and blogs.",
+      "color": "#21759B",
+      "icon": "siWordpress",
+      "aliases": ["WordPress"]
+    },
+    {
+      "id": "odoo",
+      "name": "Odoo",
+      "category": "Automation & Platforms",
+      "description": "Open-source enterprise application suite (ERP/CRM).",
+      "color": "#714B67",
+      "icon": "siOdoo",
+      "aliases": ["Odoo"]
+    },
+    {
+      "id": "crm",
+      "name": "CRM",
+      "category": "Automation & Platforms",
+      "description": "Customer relationship management concept (custom representation, no single official logo).",
+      "color": "#10B981",
+      "icon": "custom:crm",
+      "aliases": ["CRM"]
+    },
+    {
+      "id": "erp",
+      "name": "ERP",
+      "category": "Automation & Platforms",
+      "description": "Enterprise resource planning concept (custom representation, no single official logo).",
+      "color": "#8B5CF6",
+      "icon": "custom:erp",
+      "aliases": ["ERP"]
+    },
+    {
+      "id": "html",
+      "name": "HTML",
+      "category": "Languages",
+      "description": "Markup language defining the structure and content of web pages.",
+      "color": "#E34F26",
+      "icon": "siHtml5",
+      "aliases": ["HTML", "HTML5"]
+    },
+    {
+      "id": "css",
+      "name": "CSS",
+      "category": "Languages",
+      "description": "Stylesheet language controlling web presentation and design.",
+      "color": "#663399",
+      "icon": "siCss",
+      "aliases": ["CSS", "CSS3"]
+    },
+    {
+      "id": "astro",
+      "name": "Astro",
+      "category": "Frameworks & Dev",
+      "description": "Web framework prioritizing static HTML and allowing interactive islands.",
+      "color": "#FF5D01",
+      "icon": "siAstro",
+      "aliases": ["Astro"],
+      "featured": true
+    },
+    {
+      "id": "sql-server",
+      "name": "SQL Server",
+      "category": "Databases & Security",
+      "description": "Microsoft's relational database engine with T-SQL support.",
+      "color": "#CC2927",
+      "icon": "custom:sql-server",
+      "aliases": ["SQL Server", "TSQL", "MSSQL"]
+    }
+  ]
+}

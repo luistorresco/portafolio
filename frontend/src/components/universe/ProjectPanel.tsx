@@ -1,8 +1,29 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import type { UniverseProject, UniverseTechnology } from '../../lib/universe/TechnologyData.js';
 import TechIcon from './TechIcon.js';
 import ProjectCard from './ProjectCard.js';
+
+const DICT = {
+  es: {
+    close: 'Cerrar panel de proyectos',
+    projectsWith: 'Proyectos con {name}',
+    previousProject: 'Proyecto anterior',
+    nextProject: 'Proyecto siguiente',
+    noProjects: 'Todavía no hay proyectos públicos con {name}.',
+    emptyState: 'Estado vacío',
+    closePanel: 'Cerrar panel'
+  },
+  en: {
+    close: 'Close projects panel',
+    projectsWith: 'Projects with {name}',
+    previousProject: 'Previous project',
+    nextProject: 'Next project',
+    noProjects: 'No public projects yet with {name}.',
+    emptyState: 'Empty state',
+    closePanel: 'Close panel'
+  },
+};
 
 interface ProjectPanelProps {
   technology: UniverseTechnology;
@@ -17,6 +38,14 @@ export default function ProjectPanel({
   onClose,
   reducedMotion,
 }: ProjectPanelProps) {
+  const [lang, setLang] = useState<'es' | 'en'>(() => (typeof window !== 'undefined' && localStorage.getItem('lang') === 'en') ? 'en' : 'es');
+  useEffect(() => {
+    const handler = (e: any) => setLang(e.detail === 'en' ? 'en' : 'es');
+    window.addEventListener('langchange', handler);
+    return () => window.removeEventListener('langchange', handler);
+  }, []);
+  const t = DICT[lang];
+
   const panelRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -66,7 +95,7 @@ export default function ProjectPanel({
     <div className="fixed inset-0 z-40 flex items-end justify-center md:items-stretch md:justify-end">
       <button
         type="button"
-        aria-label="Cerrar panel de proyectos"
+        aria-label={t.close}
         onClick={onClose}
         className="absolute inset-0 cursor-default bg-background/70 backdrop-blur-[3px]"
       />
@@ -110,7 +139,7 @@ export default function ProjectPanel({
             ref={closeRef}
             type="button"
             onClick={onClose}
-            aria-label="Cerrar panel"
+            aria-label={t.closePanel}
             className="rounded-lg border border-border p-2 text-text-secondary/60 transition-colors hover:border-border/25 hover:text-text-primary focus:outline-none focus:ring-2 focus:ring-focus"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
@@ -129,13 +158,13 @@ export default function ProjectPanel({
             <div data-panel-reveal className="mt-5">
               <div className="mb-3 flex items-center justify-between">
                 <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-text-secondary/40">
-                  Proyectos con {technology.name}
+                  {t.projectsWith.replace('{name}', technology.name)}
                 </h4>
                 <div className="flex gap-1.5">
                   <button
                     type="button"
                     onClick={() => scrollByCard(-1)}
-                    aria-label="Proyecto anterior"
+                    aria-label={t.previousProject}
                     className="rounded-md border border-border p-1.5 text-text-secondary/60 transition-colors hover:border-secondary/50 hover:text-secondary focus:outline-none focus:ring-1 focus:ring-focus"
                   >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
@@ -145,7 +174,7 @@ export default function ProjectPanel({
                   <button
                     type="button"
                     onClick={() => scrollByCard(1)}
-                    aria-label="Proyecto siguiente"
+                    aria-label={t.nextProject}
                     className="rounded-md border border-border p-1.5 text-text-secondary/60 transition-colors hover:border-secondary/50 hover:text-secondary focus:outline-none focus:ring-1 focus:ring-focus"
                   >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
@@ -182,10 +211,10 @@ export default function ProjectPanel({
                 <path d="M3 7h18M3 12h18M3 17h10" strokeLinecap="round" />
               </svg>
               <p className="text-sm text-text-secondary/55">
-                Todavía no hay proyectos públicos con {technology.name}.
+                {t.noProjects.replace('{name}', technology.name)}
               </p>
               <p className="font-mono text-[11px] uppercase tracking-widest text-text-secondary/25">
-                Estado vacío
+                {t.emptyState}
               </p>
             </div>
           )}

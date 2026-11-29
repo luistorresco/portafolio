@@ -164,12 +164,12 @@ export function isPlaceholderDemo(demo: string | null | undefined): boolean {
   return PLACEHOLDER_DEMO_PATTERN.test(demo);
 }
 
-export async function fetchUniverse(signal?: AbortSignal): Promise<UniverseData> {
+export async function fetchUniverse(signal?: AbortSignal, lang: 'es' | 'en' = 'es'): Promise<UniverseData> {
   if (signal?.aborted) {
     throw new DOMException('Aborted', 'AbortError');
   }
 
-  const data = getUniverse();
+  const data = getUniverse(lang);
 
   return {
     technologies: data.technologies ?? [],

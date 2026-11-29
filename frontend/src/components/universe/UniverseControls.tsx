@@ -1,5 +1,27 @@
+import { useEffect, useState } from 'react';
 import type { UniverseTechnology } from '../../lib/universe/TechnologyData.js';
 import TechIcon from './TechIcon.js';
+
+const DICT = {
+  es: {
+    motionActive: 'Movimiento activo',
+    motionReduced: 'Movimiento reducido',
+    resetView: 'Reiniciar vista',
+    explore: 'Explora los planetas tecnológicos',
+    dragSelect: 'Arrastra para mirar · selecciona una tecnología',
+    clickToExplore: 'Clic para explorar',
+    inFocus: 'En foco'
+  },
+  en: {
+    motionActive: 'Active motion',
+    motionReduced: 'Reduced motion',
+    resetView: 'Reset view',
+    explore: 'Explore technology planets',
+    dragSelect: 'Drag to look · select a technology',
+    clickToExplore: 'Click to explore',
+    inFocus: 'In focus'
+  },
+};
 
 interface UniverseControlsProps {
   hoveredTech: UniverseTechnology | null;
@@ -16,6 +38,14 @@ export default function UniverseControls({
   reducedMotion,
   onToggleMotion,
 }: UniverseControlsProps) {
+  const [lang, setLang] = useState<'es' | 'en'>(() => (typeof window !== 'undefined' && localStorage.getItem('lang') === 'en') ? 'en' : 'es');
+  useEffect(() => {
+    const handler = (e: any) => setLang(e.detail === 'en' ? 'en' : 'es');
+    window.addEventListener('langchange', handler);
+    return () => window.removeEventListener('langchange', handler);
+  }, []);
+  const t = DICT[lang];
+
   const activeTech = selectedTech ?? hoveredTech;
 
   return (
@@ -27,7 +57,7 @@ export default function UniverseControls({
           className="pointer-events-auto rounded-lg border border-border bg-background/40 px-3 py-2 font-mono text-[10px] uppercase tracking-widest text-text-secondary/50 backdrop-blur-md transition-colors hover:border-secondary/40 hover:text-secondary focus:outline-none focus:ring-1 focus:ring-focus"
           aria-pressed={reducedMotion}
         >
-          {reducedMotion ? 'Movimiento reducido' : 'Movimiento activo'}
+          {reducedMotion ? t.motionReduced : t.motionActive}
         </button>
 
         <button
@@ -35,7 +65,7 @@ export default function UniverseControls({
           onClick={onReset}
           className="pointer-events-auto rounded-lg border border-border bg-background/40 px-3 py-2 font-mono text-[10px] uppercase tracking-widest text-text-secondary/50 backdrop-blur-md transition-colors hover:border-secondary/40 hover:text-secondary focus:outline-none focus:ring-1 focus:ring-focus"
         >
-          Reiniciar vista
+          {t.resetView}
         </button>
       </div>
 
@@ -49,19 +79,19 @@ export default function UniverseControls({
               <span className="flex flex-col">
                 <span className="text-xs font-semibold text-text-primary">{activeTech.name}</span>
                 <span className="font-mono text-[10px] uppercase tracking-widest text-secondary/70">
-                  {selectedTech ? 'En foco' : 'Clic para explorar'}
+                  {selectedTech ? t.inFocus : t.clickToExplore}
                 </span>
               </span>
             </div>
           ) : (
             <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-text-secondary/25">
-              Explora los planetas tecnológicos
+              {t.explore}
             </span>
           )}
         </div>
 
         <p className="hidden max-w-xs text-right font-mono text-[10px] uppercase leading-relaxed tracking-widest text-text-secondary/25 md:block">
-          Arrastra para mirar · selecciona una tecnología
+          {t.dragSelect}
         </p>
       </div>
     </div>

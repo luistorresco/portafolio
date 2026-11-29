@@ -1,0 +1,234 @@
+[
+  {
+    "id": "docker",
+    "name": "Docker",
+    "category": "Containers",
+    "level": 95,
+    "description": "Lightweight virtualization and application packaging into reproducible containers.",
+    "color": "#2496ED"
+  },
+  {
+    "id": "docker-compose",
+    "name": "Docker Compose",
+    "category": "Containers",
+    "level": 95,
+    "description": "Define and run multi-container applications locally and on VPS.",
+    "color": "#13002F"
+  },
+  {
+    "id": "docker-swarm",
+    "name": "Docker Swarm",
+    "category": "Containers",
+    "level": 85,
+    "description": "Native Docker orchestration for highly available distributed clusters.",
+    "color": "#2496ED"
+  },
+  {
+    "id": "portainer",
+    "name": "Portainer",
+    "category": "Containers",
+    "level": 90,
+    "description": "Visual administration panel for container and service management and monitoring.",
+    "color": "#13BEF2"
+  },
+  {
+    "id": "traefik",
+    "name": "Traefik",
+    "category": "Reverse Proxy",
+    "level": 90,
+    "description": "Modern edge router and reverse proxy with automatic service discovery and SSL.",
+    "color": "#24A1C1"
+  },
+  {
+    "id": "nginx",
+    "name": "Nginx",
+    "category": "Reverse Proxy",
+    "level": 85,
+    "description": "High-performance web server, reverse proxy, load balancer, and content cache.",
+    "color": "#009639"
+  },
+  {
+    "id": "apache",
+    "name": "Apache",
+    "category": "Reverse Proxy",
+    "level": 70,
+    "description": "Classic web server for legacy deployments and custom directory configurations.",
+    "color": "#D22128"
+  },
+  {
+    "id": "cloudflare",
+    "name": "Cloudflare",
+    "category": "Cloud & Networking",
+    "level": 90,
+    "description": "DNS security, high-performance CDN, DDoS protection, and edge redirection rules.",
+    "color": "#F38020"
+  },
+  {
+    "id": "dns",
+    "name": "DNS Management",
+    "category": "Cloud & Networking",
+    "level": 90,
+    "description": "Fine-grained DNS record configuration (A, CNAME, TXT, MX) and secure propagation.",
+    "color": "#1A56DB"
+  },
+  {
+    "id": "ssl-tls",
+    "name": "SSL / TLS",
+    "category": "Cloud & Networking",
+    "level": 95,
+    "description": "Transport cryptography administration, Let's Encrypt certificates, and TLS 1.3 policies.",
+    "color": "#0284C7"
+  },
+  {
+    "id": "wireguard",
+    "name": "WireGuard",
+    "category": "Cloud & Networking",
+    "level": 80,
+    "description": "Modern, fast, and secure VPN to privately interconnect VPS and local infrastructure.",
+    "color": "#881337"
+  },
+  {
+    "id": "postgresql",
+    "name": "PostgreSQL",
+    "category": "Databases",
+    "level": 90,
+    "description": "Advanced relational database with JSON support, transactions, and automatic backups.",
+    "color": "#4169E1"
+  },
+  {
+    "id": "redis",
+    "name": "Redis",
+    "category": "Databases",
+    "level": 85,
+    "description": "Ultra-fast in-memory data store used for caching and queue management.",
+    "color": "#DC382D"
+  },
+  {
+    "id": "mongodb",
+    "name": "MongoDB",
+    "category": "Databases",
+    "level": 80,
+    "description": "Flexible NoSQL document database for rapid development and agile persistence.",
+    "color": "#47A248"
+  },
+  {
+    "id": "rabbitmq",
+    "name": "RabbitMQ",
+    "category": "Messaging & Storage",
+    "level": 75,
+    "description": "Highly scalable message broker supporting AMQP protocols for distributed work queues.",
+    "color": "#FF6600"
+  },
+  {
+    "id": "minio",
+    "name": "MinIO",
+    "category": "Messaging & Storage",
+    "level": 90,
+    "description": "High-performance object storage compatible with Amazon S3 API for backups.",
+    "color": "#C72C48"
+  },
+  {
+    "id": "n8n",
+    "name": "n8n",
+    "category": "Automation",
+    "level": 95,
+    "description": "Advanced node-based workflow automation connecting internal and external APIs.",
+    "color": "#FF6C37"
+  },
+  {
+    "id": "github-actions",
+    "name": "GitHub Actions",
+    "category": "Automation",
+    "level": 90,
+    "description": "CI/CD pipeline automation that compiles, tests, and deploys containers to VPS.",
+    "color": "#24292E"
+  },
+  {
+    "id": "grafana",
+    "name": "Grafana",
+    "category": "Monitoring",
+    "level": 85,
+    "description": "Interactive dashboard for visualizing metrics, creating critical alerts, and observing aggregated logs.",
+    "color": "#F46800"
+  },
+  {
+    "id": "prometheus",
+    "name": "Prometheus",
+    "category": "Monitoring",
+    "level": 85,
+    "description": "Alerting system and time-series metric collection via HTTP scraping.",
+    "color": "#E6522C"
+  },
+  {
+    "id": "nodejs",
+    "name": "Node.js",
+    "category": "Backend",
+    "level": 90,
+    "description": "Asynchronous event-oriented JavaScript runtime for backend services.",
+    "color": "#339933"
+  },
+  {
+    "id": "express",
+    "name": "Express",
+    "category": "Backend",
+    "level": 90,
+    "description": "Minimalist and intuitive web framework for building modular RESTful APIs.",
+    "color": "#000000"
+  },
+  {
+    "id": "typescript",
+    "name": "TypeScript",
+    "category": "Backend",
+    "level": 85,
+    "description": "Statically typed superset of JavaScript that prevents errors and improves autocomplete.",
+    "color": "#3178C6"
+  },
+  {
+    "id": "javascript",
+    "name": "JavaScript",
+    "category": "Backend",
+    "level": 90,
+    "description": "Primary language for client-side and dynamic server-side scripting.",
+    "color": "#F7DF1E"
+  },
+  {
+    "id": "astro",
+    "name": "Astro",
+    "category": "Frontend",
+    "level": 90,
+    "description": "Content-focused framework prioritizing speed through islands and static prerendering.",
+    "color": "#FF5D01"
+  },
+  {
+    "id": "tailwind-css",
+    "name": "Tailwind CSS",
+    "category": "Frontend",
+    "level": 95,
+    "description": "Utility-first CSS framework for rapidly structuring premium responsive designs.",
+    "color": "#06B6D4"
+  },
+  {
+    "id": "ubuntu",
+    "name": "Ubuntu",
+    "category": "Operating Systems",
+    "level": 90,
+    "description": "Server-focused Linux distribution with a robust ecosystem and extensive LTS support.",
+    "color": "#E95420"
+  },
+  {
+    "id": "debian",
+    "name": "Debian",
+    "category": "Operating Systems",
+    "level": 85,
+    "description": "The universal operating system, stable and lightweight base for infrastructures and Docker images.",
+    "color": "#A81D33"
+  },
+  {
+    "id": "linux",
+    "name": "Linux",
+    "category": "Operating Systems",
+    "level": 90,
+    "description": "Operating system kernel, process management, network storage, ports, and SSH.",
+    "color": "#FCC624"
+  }
+]

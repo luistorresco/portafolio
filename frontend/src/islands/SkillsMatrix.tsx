@@ -193,7 +193,6 @@ const CATEGORIES = [
 ];
 
 export default function SkillsMatrix() {
-  const technologies = getTechnologies();
   const [lang, setLang] = useState<'es' | 'en'>(() => (typeof window !== 'undefined' && localStorage.getItem('lang') === 'en') ? 'en' : 'es');
   useEffect(() => {
     const handler = (e: any) => setLang(e.detail === 'en' ? 'en' : 'es');
@@ -201,6 +200,7 @@ export default function SkillsMatrix() {
     return () => window.removeEventListener('langchange', handler);
   }, []);
   const t = DICT[lang];
+  const technologies = getTechnologies(lang);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [hoveredTech, setHoveredTech] = useState<Technology | null>(

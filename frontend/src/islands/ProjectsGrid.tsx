@@ -1,8 +1,85 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { getProjects, type Project } from '../lib/portfolioData.js';
 
+const DICT = {
+  es: {
+    badge: 'PROYECTOS',
+    heading: 'Proyectos y repositorios',
+    subtext: 'Implementaciones reales que combinan automatización robusta y código backend seguro.',
+    searchPlaceholder: 'Buscar por tecnología o título...',
+    sort: {
+      newest: 'Más recientes',
+      oldest: 'Más antiguos',
+      alpha: 'A-Z'
+    },
+    tagFilter: { all: 'TODOS' },
+    emptyState: 'No se encontraron proyectos con los criterios de búsqueda.',
+    card: {
+      caseStudy: 'CASO DE ESTUDIO'
+    },
+    pagination: {
+      prev: 'Página anterior',
+      label: 'PÁGINA {current} DE {total}',
+      next: 'Página siguiente'
+    },
+    modal: {
+      close: 'Cerrar detalles de caso de estudio',
+      descLabel: 'Descripción del Proyecto',
+      detailsLabel: 'Detalles',
+      stackLabel: 'Stack Utilizado',
+      btnGithub: 'Ver en GitHub',
+      btnDemo: 'Ver Demo',
+      status: 'Estado',
+      releaseDate: 'Lanzamiento',
+      ariaGithub: 'Código de {title} en GitHub',
+      ariaDemo: 'Demo online de {title}'
+    }
+  },
+  en: {
+    badge: 'PROJECTS',
+    heading: 'Projects and repositories',
+    subtext: 'Real implementations combining robust automation and secure backend code.',
+    searchPlaceholder: 'Search by technology or title...',
+    sort: {
+      newest: 'Newest',
+      oldest: 'Oldest',
+      alpha: 'A-Z'
+    },
+    tagFilter: { all: 'ALL' },
+    emptyState: 'No projects matched your search criteria.',
+    card: {
+      caseStudy: 'CASE STUDY'
+    },
+    pagination: {
+      prev: 'Previous page',
+      label: 'PAGE {current} OF {total}',
+      next: 'Next page'
+    },
+    modal: {
+      close: 'Close case study details',
+      descLabel: 'Project Description',
+      detailsLabel: 'Details',
+      stackLabel: 'Tech Stack',
+      btnGithub: 'View on GitHub',
+      btnDemo: 'View Demo',
+      status: 'Status',
+      releaseDate: 'Release date',
+      ariaGithub: '{title} code on GitHub',
+      ariaDemo: 'Online demo of {title}'
+    }
+  },
+};
+
 export default function ProjectsGrid() {
-  const projects = getProjects();
+  const [lang, setLang] = useState<'es' | 'en'>(() => (typeof window !== 'undefined' && localStorage.getItem('lang') === 'en') ? 'en' : 'es');
+  useEffect(() => {
+    const handler = (e: any) => setLang(e.detail === 'en' ? 'en' : 'es');
+    window.addEventListener('langchange', handler);
+    return () => window.removeEventListener('langchange', handler);
+  }, []);
+  const t = DICT[lang];
+  const projects = getProjects(lang);
+
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTag, setSelectedTag] = useState('All');
   const [sortBy, setSortBy] = useState('newest');
@@ -78,9 +155,9 @@ export default function ProjectsGrid() {
         {/* Header Section */}
         <div className="mb-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
           <div>
-            <div className="font-mono text-secondary text-xs tracking-widest uppercase mb-2">PROYECTOS</div>
-            <h2 className="text-3xl sm:text-4xl font-bold text-text-primary tracking-tight">Proyectos y repositorios</h2>
-            <p className="text-text-secondary mt-2 text-sm sm:text-base">Implementaciones reales que combinan automatización robusta y código backend seguro.</p>
+            <div className="font-mono text-secondary text-xs tracking-widest uppercase mb-2">{t.badge}</div>
+            <h2 className="text-3xl sm:text-4xl font-bold text-text-primary tracking-tight">{t.heading}</h2>
+            <p className="text-text-secondary mt-2 text-sm sm:text-base">{t.subtext}</p>
           </div>
           <div className="flex flex-wrap gap-4 w-full md:w-auto">
 
@@ -88,7 +165,7 @@ export default function ProjectsGrid() {
             <div className="relative flex-grow md:flex-grow-0 md:w-64">
               <input
                 type="text"
-                placeholder="Buscar por tecnología o título..."
+                placeholder={t.searchPlaceholder}
                 value={searchQuery}
                 onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1); }}
                 className="w-full px-4 py-2.5 bg-surface border border-border text-sm text-text-primary rounded-lg focus:outline-none focus:border-focus focus:ring-1 focus:ring-focus transition-all"
@@ -102,9 +179,9 @@ export default function ProjectsGrid() {
                 onChange={(e) => setSortBy(e.target.value)}
                 className="w-full px-3 py-2.5 bg-surface border border-border text-sm text-text-secondary rounded-lg focus:outline-none focus:border-focus focus:ring-1 focus:ring-focus transition-all appearance-none cursor-pointer"
               >
-                <option value="newest">Más recientes</option>
-                <option value="oldest">Más antiguos</option>
-                <option value="alpha">A-Z</option>
+                <option value="newest">{t.sort.newest}</option>
+                <option value="oldest">{t.sort.oldest}</option>
+                <option value="alpha">{t.sort.alpha}</option>
               </select>
             </div>
           </div>
@@ -174,7 +251,7 @@ export default function ProjectsGrid() {
                         onClick={() => openModal(project)}
                         className="text-xs font-bold font-mono text-secondary hover:text-text-primary transition-colors flex items-center gap-1.5 focus:outline-none focus:ring-1 focus:ring-secondary p-1 rounded"
                       >
-                        CASO DE ESTUDIO
+                        {t.card.caseStudy}
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
                       </button>
 
@@ -185,10 +262,10 @@ export default function ProjectsGrid() {
                           target="_blank"
                           rel="noopener noreferrer"
                           className="p-1.5 text-text-secondary hover:text-text-primary rounded border border-transparent hover:border-border transition-all focus:outline-none focus:ring-1 focus:ring-focus"
-                          aria-label={`Código de ${project.title} en Github`}
+                          aria-label={`${t.modal.ariaGithub.replace('{title}', project.title)}`}
                         >
                           <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
+                            <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
                           </svg>
                         </a>
                         {project.demo && (
@@ -197,7 +274,7 @@ export default function ProjectsGrid() {
                             target="_blank"
                             rel="noopener noreferrer"
                             className="p-1.5 text-text-secondary hover:text-secondary rounded border border-transparent hover:border-border transition-all focus:outline-none focus:ring-1 focus:ring-focus"
-                            aria-label={`Demo online de ${project.title}`}
+                            aria-label={`${t.modal.ariaDemo.replace('{title}', project.title)}`}
                           >
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-external-link"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
                           </a>
@@ -210,7 +287,7 @@ export default function ProjectsGrid() {
             ))
           ) : (
             <div className="col-span-full py-16 text-center text-text-secondary font-mono text-sm border border-dashed border-border rounded-xl">
-              No se encontraron proyectos con los criterios de búsqueda.
+              {t.emptyState}
             </div>
           )}
         </div>
@@ -222,20 +299,20 @@ export default function ProjectsGrid() {
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
               disabled={currentPage === 1}
               className="p-2 border border-border rounded bg-surface text-text-secondary hover:text-text-primary disabled:opacity-30 disabled:hover:text-text-secondary transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-focus"
-              aria-label="Página anterior"
+              aria-label={t.pagination.prev}
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
 
             <span className="text-xs font-mono text-text-secondary">
-              PÁGINA {currentPage} DE {totalPages}
+              {t.pagination.label.replace('{current}', String(currentPage)).replace('{total}', String(totalPages))}
             </span>
 
             <button
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
               className="p-2 border border-border rounded bg-surface text-text-secondary hover:text-text-primary disabled:opacity-30 disabled:hover:text-text-secondary transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-focus"
-              aria-label="Página siguiente"
+              aria-label={t.pagination.next}
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
@@ -263,7 +340,7 @@ export default function ProjectsGrid() {
                 ref={closeButtonRef}
                 onClick={closeModal}
                 className="absolute top-4 right-4 p-1.5 rounded-lg bg-background border border-border text-text-secondary hover:text-text-primary transition-all focus:outline-none focus:ring-2 focus:ring-focus"
-                aria-label="Cerrar detalles de caso de estudio"
+                aria-label={t.modal.close}
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
               </button>
@@ -275,21 +352,21 @@ export default function ProjectsGrid() {
                     {selectedProject.status}
                   </span>
                   <h3 id="modal-title" className="text-xl sm:text-2xl font-bold text-text-primary mt-3">{selectedProject.title}</h3>
-                  <p className="text-xs font-mono text-primary mt-1">Lanzamiento: {selectedProject.date}</p>
+                  <p className="text-xs font-mono text-primary mt-1">{t.modal.releaseDate}: {selectedProject.date}</p>
                 </div>
 
                 <div className="space-y-2">
-                  <h4 className="text-xs font-mono font-bold text-text-secondary uppercase tracking-wider">Descripción del Proyecto</h4>
+                  <h4 className="text-xs font-mono font-bold text-text-secondary uppercase tracking-wider">{t.modal.descLabel}</h4>
                   <p className="text-sm text-text-secondary leading-relaxed">{selectedProject.description}</p>
                 </div>
 
                 <div className="space-y-2">
-                  <h4 className="text-xs font-mono font-bold text-text-secondary uppercase tracking-wider">Detalles</h4>
+                  <h4 className="text-xs font-mono font-bold text-text-secondary uppercase tracking-wider">{t.modal.detailsLabel}</h4>
                   <p className="text-sm text-text-secondary leading-relaxed">{selectedProject.details}</p>
                 </div>
 
                 <div className="space-y-2">
-                  <h4 className="text-xs font-mono font-bold text-text-secondary uppercase tracking-wider">Stack Utilizado</h4>
+                  <h4 className="text-xs font-mono font-bold text-text-secondary uppercase tracking-wider">{t.modal.stackLabel}</h4>
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {selectedProject.stack.map((s) => (
                       <span key={s} className="px-2.5 py-1 text-xs font-mono bg-background text-text-primary border border-border rounded">
@@ -307,7 +384,7 @@ export default function ProjectsGrid() {
                     rel="noopener noreferrer"
                     className="px-4 py-2 border border-border text-text-secondary hover:text-text-primary rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors focus:outline-none focus:ring-1 focus:ring-focus"
                   >
-                    Ver en GitHub
+                    {t.modal.btnGithub}
                   </a>
                   {selectedProject.demo && (
                     <a
@@ -316,7 +393,7 @@ export default function ProjectsGrid() {
                       rel="noopener noreferrer"
                       className="px-4 py-2 bg-primary text-text-inverse hover:bg-primary-hover rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors focus:outline-none focus:ring-1 focus:ring-secondary"
                     >
-                      Ver Demo
+                      {t.modal.btnDemo}
                     </a>
                   )}
                 </div>

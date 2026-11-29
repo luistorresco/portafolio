@@ -1,7 +1,10 @@
-import projectsJson from '../data/projects.json' with { type: 'json' };
-import technologiesJson from '../data/technologies.json' with { type: 'json' };
+import projectsEs from '../data/projects.json' with { type: 'json' };
+import projectsEn from '../data/projects.en.json' with { type: 'json' };
+import technologiesEs from '../data/technologies.json' with { type: 'json' };
+import technologiesEn from '../data/technologies.en.json' with { type: 'json' };
 import statsJson from '../data/stats.json' with { type: 'json' };
-import universeJson from '../data/universe.json' with { type: 'json' };
+import universeEs from '../data/universe.json' with { type: 'json' };
+import universeEn from '../data/universe.en.json' with { type: 'json' };
 
 export interface Project {
   id: string;
@@ -54,10 +57,21 @@ export interface UniverseData {
   relations: Record<string, string[]>;
 }
 
-const projects = projectsJson as Project[];
-const technologies = technologiesJson as Technology[];
+type Lang = 'es' | 'en';
+
+function getProjectsData(lang: Lang): Project[] {
+  return lang === 'en' ? (projectsEn as Project[]) : (projectsEs as Project[]);
+}
+
+function getTechnologiesData(lang: Lang): Technology[] {
+  return lang === 'en' ? (technologiesEn as Technology[]) : (technologiesEs as Technology[]);
+}
+
+function getUniverseData(lang: Lang): { technologies: UniverseTechnology[] } {
+  return lang === 'en' ? (universeEn as { technologies: UniverseTechnology[] }) : (universeEs as { technologies: UniverseTechnology[] });
+}
+
 const stats = statsJson as Stats;
-const universeCatalog = universeJson as { technologies: UniverseTechnology[] };
 
 const PLACEHOLDER_DEMO_PATTERN = /example\.(com|org|net)/i;
 
@@ -90,12 +104,12 @@ function resolveProjectTechnologies(
   return matched;
 }
 
-export function getProjects(): Project[] {
-  return projects;
+export function getProjects(lang: Lang = 'es'): Project[] {
+  return getProjectsData(lang);
 }
 
-export function getTechnologies(): Technology[] {
-  return technologies;
+export function getTechnologies(lang: Lang = 'es'): Technology[] {
+  return getTechnologiesData(lang);
 }
 
 export function getStats(): Stats {
@@ -107,15 +121,16 @@ export function getStats(): Stats {
  * Builds the technology catalog plus the technology ↔ project relations
  * entirely on the client, with no network request.
  */
-export function getUniverse(): UniverseData {
-  const catalog = universeCatalog.technologies;
+export function getUniverse(lang: Lang = 'es'): UniverseData {
+  const catalog = getUniverseData(lang).technologies;
 
   const relations: Record<string, string[]> = {};
   for (const tech of catalog) {
     relations[tech.id] = [];
   }
 
-  const universeProjects: UniverseProject[] = projects.map((project) => {
+  const projectsData = getProjectsData(lang);
+  const universeProjects: UniverseProject[] = projectsData.map((project) => {
     const techIds = resolveProjectTechnologies(project.stack, catalog);
     for (const techId of techIds) {
       relations[techId].push(project.id);

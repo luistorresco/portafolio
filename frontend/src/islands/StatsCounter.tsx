@@ -1,6 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { getStats } from '../lib/portfolioData.js';
 
+const DICT = {
+  es: {
+    labels: ["Años de Experiencia", "Proyectos Completados", "Tecnologías Dominadas", "Servicios Desplegados", "Automatizaciones"]
+  },
+  en: {
+    labels: ["Years of Experience", "Completed Projects", "Technologies Mastered", "Deployed Services", "Automations"]
+  },
+};
+
 interface StatItemProps {
   label: string;
   targetValue: number;
@@ -37,14 +46,22 @@ function AnimateNumber({ targetValue, duration = 1200 }: { targetValue: number; 
 }
 
 export default function StatsCounter() {
+  const [lang, setLang] = useState<'es' | 'en'>(() => (typeof window !== 'undefined' && localStorage.getItem('lang') === 'en') ? 'en' : 'es');
+  useEffect(() => {
+    const handler = (e: any) => setLang(e.detail === 'en' ? 'en' : 'es');
+    window.addEventListener('langchange', handler);
+    return () => window.removeEventListener('langchange', handler);
+  }, []);
+  const t = DICT[lang];
+
   const stats = getStats();
 
   const statItems = [
-    { label: 'Años de Experiencia', value: stats.yearsOfExperience, suffix: '+' },
-    { label: 'Proyectos Completados', value: stats.completedProjects, suffix: '' },
-    { label: 'Tecnologías Dominadas', value: stats.masteredTechnologies, suffix: '' },
-    { label: 'Servicios Desplegados', value: stats.deployedServices, suffix: '+' },
-    { label: 'Automatizaciones', value: stats.automatedTasks, suffix: '+' }
+    { label: t.labels[0], value: stats.yearsOfExperience, suffix: '+' },
+    { label: t.labels[1], value: stats.completedProjects, suffix: '' },
+    { label: t.labels[2], value: stats.masteredTechnologies, suffix: '' },
+    { label: t.labels[3], value: stats.deployedServices, suffix: '+' },
+    { label: t.labels[4], value: stats.automatedTasks, suffix: '+' }
   ];
 
   return (

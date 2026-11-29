@@ -11,6 +11,19 @@ import ProjectPanel from '../components/universe/ProjectPanel.js';
 
 type Status = 'loading' | 'ready' | 'error';
 
+const DICT = {
+  es: {
+    loading: 'Cargando universo',
+    error: 'No se pudo cargar el universo tecnológico.',
+    checkServer: 'Comprueba que el servidor esté disponible'
+  },
+  en: {
+    loading: 'Loading universe',
+    error: 'Could not load technology universe.',
+    checkServer: 'Check that the server is available'
+  },
+};
+
 function useSystemReducedMotion(): boolean {
   const [reduced, setReduced] = useState(false);
 
@@ -39,6 +52,14 @@ function useLowPowerDevice(): { lowPower: boolean; detected: boolean } {
 }
 
 export default function TechnologyUniverseCanvas() {
+  const [lang, setLang] = useState<'es' | 'en'>(() => (typeof window !== 'undefined' && localStorage.getItem('lang') === 'en') ? 'en' : 'es');
+  useEffect(() => {
+    const handler = (e: any) => setLang(e.detail === 'en' ? 'en' : 'es');
+    window.addEventListener('langchange', handler);
+    return () => window.removeEventListener('langchange', handler);
+  }, []);
+  const t = DICT[lang];
+
   const containerRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<TechnologyScene | null>(null);
 
@@ -59,7 +80,7 @@ export default function TechnologyUniverseCanvas() {
   useEffect(() => {
     const controller = new AbortController();
 
-    fetchUniverse(controller.signal)
+    fetchUniverse(controller.signal, lang)
       .then((result) => {
         setData(result);
         setStatus('ready');
@@ -70,7 +91,7 @@ export default function TechnologyUniverseCanvas() {
       });
 
     return () => controller.abort();
-  }, []);
+  }, [lang]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -180,16 +201,16 @@ export default function TechnologyUniverseCanvas() {
         <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-3">
           <span className="h-8 w-8 animate-spin rounded-full border-2 border-cyan-400/30 border-t-cyan-300" />
           <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-textMain/40">
-            Cargando universo
+            {t.loading}
           </p>
         </div>
       )}
 
       {status === 'error' && (
         <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-2 px-6 text-center">
-          <p className="text-sm text-textMain/70">No se pudo cargar el universo tecnológico.</p>
+          <p className="text-sm text-textMain/70">{t.error}</p>
           <p className="font-mono text-[10px] uppercase tracking-widest text-textMain/30">
-            Comprueba que el servidor esté disponible
+            {t.checkServer}
           </p>
         </div>
       )}

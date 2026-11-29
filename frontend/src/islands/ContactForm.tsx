@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 
 const CONTACT_EMAIL = 'l.torres@devops.com';
@@ -10,7 +10,66 @@ interface ValidationErrors {
   message?: string;
 }
 
+const DICT = {
+  es: {
+    badge: 'CONTACTO',
+    heading: 'Hablemos de Arquitectura',
+    subtext: '¿Quieres escalar tu infraestructura o necesitas automatizar procesos complejos? Completa el formulario.',
+    form: {
+      nameLabel: 'Nombre Completo *',
+      emailLabel: 'Correo Electrónico *',
+      companyLabel: 'Empresa / Organización',
+      messageLabel: 'Mensaje *',
+      submit: 'ENVIAR CONSULTA'
+    },
+    validation: {
+      nameRequired: 'El nombre es obligatorio',
+      nameMinLength: 'El nombre debe tener al menos 2 caracteres',
+      emailRequired: 'El correo electrónico es obligatorio',
+      emailInvalid: 'El formato del correo es inválido',
+      messageRequired: 'El mensaje es obligatorio',
+      messageMinLength: 'El mensaje debe tener al menos 10 caracteres'
+    },
+    toast: {
+      success: 'Se abrió tu cliente de correo con el mensaje listo para enviar.',
+      close: 'Cerrar notificación'
+    }
+  },
+  en: {
+    badge: 'CONTACT',
+    heading: 'Let\'s Talk Architecture',
+    subtext: 'Want to scale your infrastructure or automate complex processes? Fill out the form.',
+    form: {
+      nameLabel: 'Full Name *',
+      emailLabel: 'Email *',
+      companyLabel: 'Company / Organization',
+      messageLabel: 'Message *',
+      submit: 'SEND INQUIRY'
+    },
+    validation: {
+      nameRequired: 'Name is required',
+      nameMinLength: 'Name must be at least 2 characters',
+      emailRequired: 'Email is required',
+      emailInvalid: 'Invalid email format',
+      messageRequired: 'Message is required',
+      messageMinLength: 'Message must be at least 10 characters'
+    },
+    toast: {
+      success: 'Your email client opened with the message ready to send.',
+      close: 'Close notification'
+    }
+  },
+};
+
 export default function ContactForm() {
+  const [lang, setLang] = useState<'es' | 'en'>(() => (typeof window !== 'undefined' && localStorage.getItem('lang') === 'en') ? 'en' : 'es');
+  useEffect(() => {
+    const handler = (e: any) => setLang(e.detail === 'en' ? 'en' : 'es');
+    window.addEventListener('langchange', handler);
+    return () => window.removeEventListener('langchange', handler);
+  }, []);
+  const t = DICT[lang];
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -36,27 +95,27 @@ export default function ContactForm() {
     let isValid = true;
 
     if (!formData.name.trim()) {
-      tempErrors.name = 'El nombre es obligatorio';
+      tempErrors.name = t.validation.nameRequired;
       isValid = false;
     } else if (formData.name.length < 2) {
-      tempErrors.name = 'El nombre debe tener al menos 2 caracteres';
+      tempErrors.name = t.validation.nameMinLength;
       isValid = false;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!formData.email.trim()) {
-      tempErrors.email = 'El correo electrónico es obligatorio';
+      tempErrors.email = t.validation.emailRequired;
       isValid = false;
     } else if (!emailRegex.test(formData.email)) {
-      tempErrors.email = 'El formato del correo es inválido';
+      tempErrors.email = t.validation.emailInvalid;
       isValid = false;
     }
 
     if (!formData.message.trim()) {
-      tempErrors.message = 'El mensaje es obligatorio';
+      tempErrors.message = t.validation.messageRequired;
       isValid = false;
     } else if (formData.message.length < 10) {
-      tempErrors.message = 'El mensaje debe tener al menos 10 caracteres';
+      tempErrors.message = t.validation.messageMinLength;
       isValid = false;
     }
 
@@ -99,7 +158,7 @@ export default function ContactForm() {
     setToast({
       show: true,
       type: 'success',
-      message: 'Se abrió tu cliente de correo con el mensaje listo para enviar.',
+      message: t.toast.success,
     });
 
     // Confetti burst
@@ -132,10 +191,10 @@ export default function ContactForm() {
         <div className="glass-card rounded-xl p-8 sm:p-12 border border-border">
 
           <div className="text-center mb-10">
-            <span className="font-mono text-secondary text-xs tracking-widest uppercase mb-2 block">CONTACTO</span>
-            <h2 className="text-3xl font-bold text-text-primary tracking-tight">Hablemos de Arquitectura</h2>
+            <span className="font-mono text-secondary text-xs tracking-widest uppercase mb-2 block">{t.badge}</span>
+            <h2 className="text-3xl font-bold text-text-primary tracking-tight">{t.heading}</h2>
             <p className="text-sm text-text-secondary mt-2 max-w-md mx-auto">
-              ¿Quieres escalar tu infraestructura o necesitas automatizar procesos complejos? Completa el formulario.
+              {t.subtext}
             </p>
           </div>
 
@@ -145,7 +204,7 @@ export default function ContactForm() {
 
               {/* Name Input */}
               <div className="space-y-1.5">
-                <label htmlFor="contact-name" className="text-xs font-mono font-bold text-text-secondary uppercase tracking-wider">Nombre Completo <span className="text-error">*</span></label>
+                <label htmlFor="contact-name" className="text-xs font-mono font-bold text-text-secondary uppercase tracking-wider">{t.form.nameLabel}</label>
                 <input
                   type="text"
                   id="contact-name"
@@ -164,7 +223,7 @@ export default function ContactForm() {
 
               {/* Email Input */}
               <div className="space-y-1.5">
-                <label htmlFor="contact-email" className="text-xs font-mono font-bold text-text-secondary uppercase tracking-wider">Correo Electrónico <span className="text-error">*</span></label>
+                <label htmlFor="contact-email" className="text-xs font-mono font-bold text-text-secondary uppercase tracking-wider">{t.form.emailLabel}</label>
                 <input
                   type="email"
                   id="contact-email"
@@ -185,7 +244,7 @@ export default function ContactForm() {
 
             {/* Company (Optional) */}
             <div className="space-y-1.5">
-              <label htmlFor="contact-company" className="text-xs font-mono font-bold text-text-secondary uppercase tracking-wider">Empresa / Organización</label>
+              <label htmlFor="contact-company" className="text-xs font-mono font-bold text-text-secondary uppercase tracking-wider">{t.form.companyLabel}</label>
               <input
                 type="text"
                 id="contact-company"
@@ -198,7 +257,7 @@ export default function ContactForm() {
 
             {/* Message input */}
             <div className="space-y-1.5">
-              <label htmlFor="contact-message" className="text-xs font-mono font-bold text-text-secondary uppercase tracking-wider">Mensaje <span className="text-error">*</span></label>
+              <label htmlFor="contact-message" className="text-xs font-mono font-bold text-text-secondary uppercase tracking-wider">{t.form.messageLabel}</label>
               <textarea
                 id="contact-message"
                 name="message"
@@ -221,7 +280,7 @@ export default function ContactForm() {
                 type="submit"
                 className="w-full py-4 bg-primary text-text-inverse font-bold rounded-lg hover:scale-[1.01] hover:bg-primary-hover active:scale-[0.99] transition-all flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-secondary"
               >
-                ENVIAR CONSULTA
+                {t.form.submit}
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
               </button>
             </div>
@@ -249,7 +308,7 @@ export default function ContactForm() {
             <button
               onClick={() => setToast((prev) => ({ ...prev, show: false }))}
               className="text-text-secondary hover:text-text-primary ml-auto focus:outline-none"
-              aria-label="Cerrar notificación"
+              aria-label={t.toast.close}
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
             </button>
