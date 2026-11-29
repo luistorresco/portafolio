@@ -9,22 +9,28 @@ interface Props {
 const { title, description } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, 'https://luistorres.dev');
 ---
-
 <!doctype html>
-<html lang="es" class="dark scroll-smooth">
+<html lang="es" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <script is:inline>
-      (function () {
-        try {
-          var m = localStorage.getItem('theme-mode');
-          var mode = (m === 'light' || m === 'dark') ? m : 'system';
-          var resolved = mode === 'system' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : mode;
-          if (resolved === 'dark') document.documentElement.classList.add('dark');
-          var l = localStorage.getItem('lang') || 'es';
-          document.documentElement.setAttribute('lang', l);
-        } catch (e) {}
+      (function() {
+        var STORAGE_KEY = 'theme-mode';
+        var VALID_MODES = ['system', 'light', 'dark'];
+        var stored = null;
+        try { stored = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+        var mode = VALID_MODES.includes(stored) ? stored : 'system';
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var resolved = mode === 'system' ? (prefersDark ? 'dark' : 'light') : mode;
+        document.documentElement.setAttribute('data-theme-mode', mode);
+        document.documentElement.setAttribute('data-theme', resolved);
+        document.documentElement.style.colorScheme = resolved;
+        if (resolved === 'dark') document.documentElement.classList.add('dark');
+        else document.documentElement.classList.remove('dark');
+        var l = localStorage.getItem('lang') || 'es';
+        document.documentElement.setAttribute('lang', l);
       })();
     </script>
     <link rel="icon" type="image/png" href="/favicon.png" />
@@ -92,7 +98,7 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://luistorres.dev');
       }
     </script>
   </head>
-  <body class="bg-background text-textMain min-h-screen relative font-sans selection:bg-accentBlue/30 select-none md:select-text">
+  <body class="bg-background text-text-primary min-h-screen relative font-sans selection:bg-primary/30 select-none md:select-text">
     <!-- Top Progress Scroll Bar -->
     <div id="scroll-progress" aria-hidden="true"></div>
 
@@ -100,14 +106,14 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://luistorres.dev');
     <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
 
     <!-- Skip to main content (A11y) -->
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-6 focus:py-3 focus:bg-accentBlue focus:text-textMain focus:rounded-lg">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-6 focus:py-3 focus:bg-primary focus:text-text-inverse focus:rounded-lg">
       Saltar al contenido principal
     </a>
 
     <!-- Layout Container -->
     <div class="flex flex-col min-h-screen justify-between">
       <slot name="header" />
-      
+
       <main id="main-content" class="flex-grow">
         <slot />
       </main>
@@ -118,7 +124,7 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://luistorres.dev');
     <!-- Back to Top Button -->
     <button
       id="back-to-top"
-      class="fixed bottom-6 right-6 p-3 rounded-full bg-surface border border-border text-textSub hover:text-accentCyan hover:border-accentCyan opacity-0 translate-y-4 pointer-events-none transition-all duration-300 z-40 focus:outline-none focus:ring-2 focus:ring-accentBlue"
+      class="fixed bottom-6 right-6 p-3 rounded-full bg-surface border border-border text-text-muted hover:text-secondary hover:border-secondary opacity-0 translate-y-4 pointer-events-none transition-all duration-300 z-40 focus:outline-none focus:ring-2 focus:ring-focus"
       aria-label="Volver arriba"
     >
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up"><path d="m18 15-6-6-6 6"/></svg>
@@ -156,7 +162,7 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://luistorres.dev');
 
       // 3. Cursor Glow Effect
       const cursorGlow = document.getElementById('cursor-glow');
-      
+
       // Only attach mousemove on non-touch devices
       if (window.matchMedia('(pointer: fine)').matches && cursorGlow) {
         cursorGlow.style.opacity = '1';

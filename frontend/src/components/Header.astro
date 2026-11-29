@@ -1,60 +1,63 @@
 ---
 ---
-<header id="site-header" class="fixed top-0 left-0 w-full z-50 bg-background/60 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+<header id="site-header" class="fixed top-0 left-0 w-full z-50 bg-background/60 backdrop-blur-md border-b border-border-subtle transition-all duration-300">
   <nav class="max-w-container-max mx-auto px-gutter flex justify-between items-center h-20" aria-label="Navegación principal">
     <!-- Brand / Title -->
-    <a href="#" class="text-xl font-bold tracking-tight text-textMain hover:text-accentCyan transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accentBlue rounded">
+    <a href="#" class="text-xl font-bold tracking-tight text-text-primary hover:text-secondary transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-focus rounded">
       Luis Torres
     </a>
 
     <!-- Desktop Navigation -->
     <div class="hidden md:flex items-center gap-8">
-      <a href="#about" data-i18n="about" class="text-sm font-medium text-textSub hover:text-accentCyan transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accentBlue rounded">Sobre mí</a>
-      <a href="#universe" data-i18n="universe" class="text-sm font-medium text-textSub hover:text-accentCyan transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accentBlue rounded">Universo</a>
-      <a href="#skills" data-i18n="skills" class="text-sm font-medium text-textSub hover:text-accentCyan transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accentBlue rounded">Tecnologías</a>
-      <a href="#projects" data-i18n="projects" class="text-sm font-medium text-textSub hover:text-accentCyan transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accentBlue rounded">Proyectos</a>
-      <a href="#experience" data-i18n="experience" class="text-sm font-medium text-textSub hover:text-accentCyan transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accentBlue rounded">Experiencia</a>
-      <a href="#contact" data-i18n="contact" class="text-sm font-medium text-textSub hover:text-accentCyan transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accentBlue rounded">Contacto</a>
-      
+      <a href="#about" data-i18n="about" class="text-sm font-medium text-text-secondary hover:text-secondary transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-focus rounded">Sobre mí</a>
+      <a href="#universe" data-i18n="universe" class="text-sm font-medium text-text-secondary hover:text-secondary transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-focus rounded">Universo</a>
+      <a href="#skills" data-i18n="skills" class="text-sm font-medium text-text-secondary hover:text-secondary transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-focus rounded">Tecnologías</a>
+      <a href="#projects" data-i18n="projects" class="text-sm font-medium text-text-secondary hover:text-secondary transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-focus rounded">Proyectos</a>
+      <a href="#experience" data-i18n="experience" class="text-sm font-medium text-text-secondary hover:text-secondary transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-focus rounded">Experiencia</a>
+      <a href="#contact" data-i18n="contact" class="text-sm font-medium text-text-secondary hover:text-secondary transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-focus rounded">Contacto</a>
+
       <!-- CTA Button -->
-      <a href="https://www.linkedin.com/in/luistorresco/" target="_blank" rel="noopener noreferrer" data-i18n="hire" class="px-5 py-2.5 bg-accentBlue text-white text-sm font-semibold rounded-lg hover:scale-105 transition-transform duration-200 focus:outline-none focus:ring-2 focus:ring-accentCyan shadow-lg shadow-accentBlue/25">
+      <a href="https://www.linkedin.com/in/luistorresco/" target="_blank" rel="noopener noreferrer" data-i18n="hire" class="px-5 py-2.5 bg-primary text-text-inverse text-sm font-semibold rounded-lg hover:bg-primary-hover hover:scale-105 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-secondary shadow-lg shadow-primary/25">
         Contratar
       </a>
 
-      <!-- Theme Selector (System / Light / Dark) -->
-      <div role="group" aria-label="Tema de color" class="flex items-center gap-1 border border-border rounded-lg p-1 bg-surface">
-        <button type="button" class="theme-mode-btn p-1.5 rounded text-textSub hover:text-accentCyan focus:outline-none focus:ring-2 focus:ring-accentBlue" data-theme-value="system" aria-pressed="false" aria-label="Sistema">
+      <!-- Theme Selector (System / Light / Dark) - Accessible Pattern -->
+      <div role="group" aria-label="Tema de color" class="flex items-center gap-1 border border-border-default rounded-lg p-1 bg-surface">
+        <button type="button" class="theme-mode-btn p-1.5 rounded text-text-secondary hover:text-secondary focus:outline-none focus:ring-2 focus:ring-focus" data-theme-value="system" aria-pressed="false" aria-label="Sistema">
           <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18v12H3zM8 20h8"/></svg>
+          <span class="sr-only">Sistema</span>
         </button>
-        <button type="button" class="theme-mode-btn p-1.5 rounded text-textSub hover:text-accentCyan focus:outline-none focus:ring-2 focus:ring-accentBlue" data-theme-value="light" aria-pressed="false" aria-label="Claro">
+        <button type="button" class="theme-mode-btn p-1.5 rounded text-text-secondary hover:text-secondary focus:outline-none focus:ring-2 focus:ring-focus" data-theme-value="light" aria-pressed="false" aria-label="Claro">
           <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg>
+          <span class="sr-only">Claro</span>
         </button>
-        <button type="button" class="theme-mode-btn p-1.5 rounded text-textSub hover:text-accentCyan focus:outline-none focus:ring-2 focus:ring-accentBlue" data-theme-value="dark" aria-pressed="true" aria-label="Oscuro">
+        <button type="button" class="theme-mode-btn p-1.5 rounded text-text-secondary hover:text-secondary focus:outline-none focus:ring-2 focus:ring-focus" data-theme-value="dark" aria-pressed="true" aria-label="Oscuro">
           <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only">Oscuro</span>
         </button>
       </div>
 
       <!-- Language Toggle -->
-      <button id="lang-toggle" class="p-2 rounded-lg border border-border text-textSub hover:text-accentCyan hover:border-accentCyan transition-colors focus:outline-none focus:ring-2 focus:ring-accentBlue text-sm font-semibold" aria-label="Cambiar idioma">
+      <button id="lang-toggle" class="p-2 rounded-lg border border-border-default text-text-secondary hover:text-secondary hover:border-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-focus text-sm font-semibold" aria-label="Cambiar idioma">
         ES
       </button>
     </div>
 
     <!-- Mobile Menu Toggle Button -->
-    <button id="mobile-menu-btn" class="md:hidden p-2 text-textSub hover:text-textMain focus:outline-none focus:ring-2 focus:ring-accentBlue rounded" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+    <button id="mobile-menu-btn" class="md:hidden p-2 text-text-secondary hover:text-text-primary focus:outline-none focus:ring-2 focus:ring-focus rounded" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
     </button>
   </nav>
 
   <!-- Mobile Menu Panel -->
   <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-surface/95 border-b border-border py-6 px-gutter flex flex-col gap-5 shadow-2xl transition-all duration-300" aria-label="Menú móvil">
-    <a href="#about" class="text-base font-semibold text-textSub hover:text-accentCyan transition-colors duration-200">Sobre mí</a>
-    <a href="#universe" class="text-base font-semibold text-textSub hover:text-accentCyan transition-colors duration-200">Universo</a>
-    <a href="#skills" class="text-base font-semibold text-textSub hover:text-accentCyan transition-colors duration-200">Tecnologías</a>
-    <a href="#projects" class="text-base font-semibold text-textSub hover:text-accentCyan transition-colors duration-200">Proyectos</a>
-    <a href="#experience" class="text-base font-semibold text-textSub hover:text-accentCyan transition-colors duration-200">Experiencia</a>
-    <a href="#contact" class="text-base font-semibold text-textSub hover:text-accentCyan transition-colors duration-200">Contacto</a>
-    <a href="https://www.linkedin.com/in/luistorresco/" target="_blank" rel="noopener noreferrer" class="w-full text-center py-3 bg-accentBlue text-white font-semibold rounded-lg hover:bg-accentBlue/90 transition-colors">
+    <a href="#about" class="text-base font-semibold text-text-secondary hover:text-secondary transition-colors duration-200">Sobre mí</a>
+    <a href="#universe" class="text-base font-semibold text-text-secondary hover:text-secondary transition-colors duration-200">Universo</a>
+    <a href="#skills" class="text-base font-semibold text-text-secondary hover:text-secondary transition-colors duration-200">Tecnologías</a>
+    <a href="#projects" class="text-base font-semibold text-text-secondary hover:text-secondary transition-colors duration-200">Proyectos</a>
+    <a href="#experience" class="text-base font-semibold text-text-secondary hover:text-secondary transition-colors duration-200">Experiencia</a>
+    <a href="#contact" class="text-base font-semibold text-text-secondary hover:text-secondary transition-colors duration-200">Contacto</a>
+    <a href="https://www.linkedin.com/in/luistorresco/" target="_blank" rel="noopener noreferrer" class="w-full text-center py-3 bg-primary text-text-inverse font-semibold rounded-lg hover:bg-primary-hover transition-colors">
       Contratar en LinkedIn
     </a>
   </div>
@@ -69,11 +72,11 @@
   window.addEventListener('scroll', () => {
     if (header) {
       if (window.scrollY > 40) {
-        header.classList.add('bg-background/90', 'border-white/10', 'h-16');
+        header.classList.add('bg-background/90', 'border-border/10', 'h-16');
         header.querySelector('nav')?.classList.remove('h-20');
         header.querySelector('nav')?.classList.add('h-16');
       } else {
-        header.classList.remove('bg-background/90', 'border-white/10', 'h-16');
+        header.classList.remove('bg-background/90', 'border-border/10', 'h-16');
         header.querySelector('nav')?.classList.remove('h-16');
         header.querySelector('nav')?.classList.add('h-20');
       }
@@ -85,7 +88,7 @@
     const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
     menuBtn.setAttribute('aria-expanded', String(!isExpanded));
     mobileMenu?.classList.toggle('hidden');
-    
+
     // Change menu icon between hamburger and close
     if (!isExpanded) {
       menuBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
@@ -104,43 +107,82 @@
       }
     });
   });
-  // Theme selector (System/Light/Dark)
-  const themeButtons = document.querySelectorAll('.theme-mode-btn');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-  let currentMode = 'system';
-  function getStoredMode() {
-    try {
-      const stored = localStorage.getItem('theme-mode');
-      return ['system','light','dark'].includes(stored) ? stored : 'system';
-    } catch (e) { return 'system'; }
-  }
-  function setStoredMode(mode) {
-    try { localStorage.setItem('theme-mode', mode); } catch (e) {}
-  }
-  function resolveTheme(mode) {
-    if (mode === 'system') return prefersDark.matches ? 'dark' : 'light';
-    return mode;
-  }
-  function applyMode(mode) {
-    currentMode = mode;
-    const resolved = resolveTheme(mode);
-    if (resolved === 'dark') document.documentElement.classList.add('dark');
-    else document.documentElement.classList.remove('dark');
-    themeButtons.forEach((btn) => {
-      btn.setAttribute('aria-pressed', btn.getAttribute('data-theme-value') === mode ? 'true' : 'false');
-    });
-  }
-  themeButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
+
+  // Theme Selector (System/Light/Dark) - Accessible Implementation
+  (function() {
+    const STORAGE_KEY = 'theme-mode';
+    const VALID_MODES = ['system', 'light', 'dark'];
+    const themeButtons = document.querySelectorAll('.theme-mode-btn');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    let currentMode = 'system';
+
+    function getStoredMode() {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        return VALID_MODES.includes(stored) ? stored : 'system';
+      } catch (e) {
+        return 'system';
+      }
+    }
+
+    function setStoredMode(mode) {
+      try {
+        localStorage.setItem(STORAGE_KEY, mode);
+      } catch (e) {
+        // Storage unavailable; preference still works for current session
+      }
+    }
+
+    function resolveTheme(mode) {
+      if (mode === 'system') {
+        return prefersDark.matches ? 'dark' : 'light';
+      }
+      return mode;
+    }
+
+    function updateButtons(activeMode) {
+      themeButtons.forEach((btn) => {
+        const isActive = btn.getAttribute('data-theme-value') === activeMode;
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+    }
+
+    function applyMode(mode) {
+      currentMode = mode;
+      const resolved = resolveTheme(mode);
+      document.documentElement.setAttribute('data-theme-mode', mode);
+      document.documentElement.setAttribute('data-theme', resolved);
+      document.documentElement.style.colorScheme = resolved;
+      if (resolved === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+      updateButtons(mode);
+    }
+
+    function handleActivation(event) {
+      const btn = event.currentTarget;
       const mode = btn.getAttribute('data-theme-value');
       setStoredMode(mode);
       applyMode(mode);
+    }
+
+    // Attach click handlers only - NO keyboard handlers (native button behavior)
+    themeButtons.forEach((btn) => {
+      btn.addEventListener('click', handleActivation);
     });
-  });
-  prefersDark.addEventListener('change', () => {
-    if (currentMode === 'system') applyMode('system');
-  });
-  applyMode(getStoredMode());
+
+    // Listen for OS preference changes (only applies when mode is 'system')
+    prefersDark.addEventListener('change', () => {
+      if (currentMode === 'system') {
+        applyMode('system');
+      }
+    });
+
+    // Initialize from storage
+    applyMode(getStoredMode());
+  })();
 
   // Language toggle
   const langBtn = document.getElementById('lang-toggle');

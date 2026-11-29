@@ -8,7 +8,7 @@ export default function ProjectsGrid() {
   const [sortBy, setSortBy] = useState('newest');
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  
+
   const itemsPerPage = 6;
   const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -74,16 +74,16 @@ export default function ProjectsGrid() {
   return (
     <section id="projects" className="py-section-gap bg-background border-b border-border">
       <div className="max-w-container-max mx-auto px-gutter">
-        
+
         {/* Header Section */}
         <div className="mb-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
           <div>
-            <div className="font-mono text-accentCyan text-xs tracking-widest uppercase mb-2">PROYECTOS</div>
-            <h2 className="text-3xl sm:text-4xl font-bold text-textMain tracking-tight">Proyectos y repositorios</h2>
-            <p className="text-textSub mt-2 text-sm sm:text-base">Implementaciones reales que combinan automatización robusta y código backend seguro.</p>
+            <div className="font-mono text-secondary text-xs tracking-widest uppercase mb-2">PROYECTOS</div>
+            <h2 className="text-3xl sm:text-4xl font-bold text-text-primary tracking-tight">Proyectos y repositorios</h2>
+            <p className="text-text-secondary mt-2 text-sm sm:text-base">Implementaciones reales que combinan automatización robusta y código backend seguro.</p>
           </div>
           <div className="flex flex-wrap gap-4 w-full md:w-auto">
-            
+
             {/* Search */}
             <div className="relative flex-grow md:flex-grow-0 md:w-64">
               <input
@@ -91,7 +91,7 @@ export default function ProjectsGrid() {
                 placeholder="Buscar por tecnología o título..."
                 value={searchQuery}
                 onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1); }}
-                className="w-full px-4 py-2.5 bg-surface border border-border text-sm text-textMain rounded-lg focus:outline-none focus:border-accentBlue focus:ring-1 focus:ring-accentBlue transition-all"
+                className="w-full px-4 py-2.5 bg-surface border border-border text-sm text-text-primary rounded-lg focus:outline-none focus:border-focus focus:ring-1 focus:ring-focus transition-all"
               />
             </div>
 
@@ -100,7 +100,7 @@ export default function ProjectsGrid() {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="w-full px-3 py-2.5 bg-surface border border-border text-sm text-textSub rounded-lg focus:outline-none focus:border-accentBlue focus:ring-1 focus:ring-accentBlue transition-all appearance-none cursor-pointer"
+                className="w-full px-3 py-2.5 bg-surface border border-border text-sm text-text-secondary rounded-lg focus:outline-none focus:border-focus focus:ring-1 focus:ring-focus transition-all appearance-none cursor-pointer"
               >
                 <option value="newest">Más recientes</option>
                 <option value="oldest">Más antiguos</option>
@@ -116,7 +116,7 @@ export default function ProjectsGrid() {
             <button
               key={tag}
               onClick={() => { setSelectedTag(tag); setCurrentPage(1); }}
-              className={`px-3.5 py-1.5 rounded-md text-xs font-mono font-semibold border transition-all duration-200 ${selectedTag === tag ? 'bg-accentCyan/15 border-accentCyan text-accentCyan' : 'bg-surface border-border text-textSub hover:text-textMain'}`}
+              className={`px-3.5 py-1.5 rounded-md text-xs font-mono font-semibold border transition-all duration-200 ${selectedTag === tag ? 'bg-secondary/15 border-secondary text-secondary' : 'bg-surface border-border text-text-secondary hover:text-text-primary'}`}
             >
               {tag.toUpperCase()}
             </button>
@@ -135,13 +135,13 @@ export default function ProjectsGrid() {
                       {project.status.toUpperCase()}
                     </span>
                   </div>
-                  
+
                   {/* Title text decoration background */}
-                  <div className="text-border/40 font-mono text-5xl font-extrabold tracking-wider pointer-events-none select-none select-none select-none">
+                  <div className="text-border/40 font-mono text-5xl font-extrabold tracking-wider pointer-events-none select-none">
                     {(project.stack[0] ?? project.title)}
                   </div>
-                  
-                  <div className="absolute bottom-3 right-3 text-xs font-mono text-textSub">
+
+                  <div className="absolute bottom-3 right-3 text-xs font-mono text-text-secondary">
                     {project.date}
                   </div>
                 </div>
@@ -149,20 +149,20 @@ export default function ProjectsGrid() {
                 {/* Text Content */}
                 <div className="p-6 flex-grow flex flex-col justify-between">
                   <div className="space-y-2">
-                    <h3 className="text-lg font-bold text-textMain group-hover:text-accentCyan transition-colors duration-200 line-clamp-1">{project.title}</h3>
-                    <p className="text-xs sm:text-sm text-textSub leading-relaxed line-clamp-3">{project.description}</p>
+                    <h3 className="text-lg font-bold text-text-primary group-hover:text-secondary transition-colors duration-200 line-clamp-1">{project.title}</h3>
+                    <p className="text-xs sm:text-sm text-text-secondary leading-relaxed line-clamp-3">{project.description}</p>
                   </div>
-                  
+
                   <div className="pt-4 space-y-4">
                     {/* Tech tags list */}
                     <div className="flex flex-wrap gap-1">
                       {project.stack.slice(0, 3).map((s) => (
-                        <span key={s} className="px-2 py-0.5 text-[10px] font-mono bg-background text-textSub border border-border rounded">
+                        <span key={s} className="px-2 py-0.5 text-[10px] font-mono bg-background text-text-secondary border border-border rounded">
                           {s}
                         </span>
                       ))}
                       {project.stack.length > 3 && (
-                        <span className="px-2 py-0.5 text-[10px] font-mono bg-background text-accentCyan border border-border rounded">
+                        <span className="px-2 py-0.5 text-[10px] font-mono bg-background text-secondary border border-border rounded">
                           +{project.stack.length - 3}
                         </span>
                       )}
@@ -172,19 +172,19 @@ export default function ProjectsGrid() {
                     <div className="flex justify-between items-center border-t border-border/30 pt-3">
                       <button
                         onClick={() => openModal(project)}
-                        className="text-xs font-bold font-mono text-accentCyan hover:text-textMain transition-colors flex items-center gap-1.5 focus:outline-none focus:ring-1 focus:ring-accentCyan p-1 rounded"
+                        className="text-xs font-bold font-mono text-secondary hover:text-text-primary transition-colors flex items-center gap-1.5 focus:outline-none focus:ring-1 focus:ring-secondary p-1 rounded"
                       >
                         CASO DE ESTUDIO
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
                       </button>
-                      
+
                       {/* Direct Link Icons */}
                       <div className="flex gap-2">
                         <a
                           href={project.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="p-1.5 text-textSub hover:text-textMain rounded border border-transparent hover:border-border transition-all focus:outline-none focus:ring-1 focus:ring-accentBlue"
+                          className="p-1.5 text-text-secondary hover:text-text-primary rounded border border-transparent hover:border-border transition-all focus:outline-none focus:ring-1 focus:ring-focus"
                           aria-label={`Código de ${project.title} en Github`}
                         >
                           <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
@@ -196,7 +196,7 @@ export default function ProjectsGrid() {
                             href={project.demo}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-1.5 text-textSub hover:text-accentCyan rounded border border-transparent hover:border-border transition-all focus:outline-none focus:ring-1 focus:ring-accentBlue"
+                            className="p-1.5 text-text-secondary hover:text-secondary rounded border border-transparent hover:border-border transition-all focus:outline-none focus:ring-1 focus:ring-focus"
                             aria-label={`Demo online de ${project.title}`}
                           >
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-external-link"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
@@ -209,7 +209,7 @@ export default function ProjectsGrid() {
               </div>
             ))
           ) : (
-            <div className="col-span-full py-16 text-center text-textSub font-mono text-sm border border-dashed border-border rounded-xl">
+            <div className="col-span-full py-16 text-center text-text-secondary font-mono text-sm border border-dashed border-border rounded-xl">
               No se encontraron proyectos con los criterios de búsqueda.
             </div>
           )}
@@ -221,20 +221,20 @@ export default function ProjectsGrid() {
             <button
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
               disabled={currentPage === 1}
-              className="p-2 border border-border rounded bg-surface text-textSub hover:text-textMain disabled:opacity-30 disabled:hover:text-textSub transition-all cursor-pointer"
+              className="p-2 border border-border rounded bg-surface text-text-secondary hover:text-text-primary disabled:opacity-30 disabled:hover:text-text-secondary transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-focus"
               aria-label="Página anterior"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
-            
-            <span className="text-xs font-mono text-textSub">
+
+            <span className="text-xs font-mono text-text-secondary">
               PÁGINA {currentPage} DE {totalPages}
             </span>
 
             <button
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
-              className="p-2 border border-border rounded bg-surface text-textSub hover:text-textMain disabled:opacity-30 disabled:hover:text-textSub transition-all cursor-pointer"
+              className="p-2 border border-border rounded bg-surface text-text-secondary hover:text-text-primary disabled:opacity-30 disabled:hover:text-text-secondary transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-focus"
               aria-label="Página siguiente"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
@@ -245,7 +245,7 @@ export default function ProjectsGrid() {
         {/* Detail Dialog Modal (Accessible) */}
         {selectedProject && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-md transition-all animate-fadeIn"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-overlay backdrop-blur-md transition-all animate-fadeIn"
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-title"
@@ -256,13 +256,13 @@ export default function ProjectsGrid() {
               className="bg-surface border border-border w-full max-w-lg rounded-xl overflow-hidden shadow-2xl relative"
               onClick={(e) => e.stopPropagation()} // Prevent closing when clicking modal content
             >
-              <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-accentBlue to-accentCyan"></div>
-              
+              <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-primary to-secondary"></div>
+
               {/* Close Button */}
               <button
                 ref={closeButtonRef}
                 onClick={closeModal}
-                className="absolute top-4 right-4 p-1.5 rounded-lg bg-background border border-border text-textSub hover:text-textMain transition-all focus:outline-none focus:ring-2 focus:ring-accentBlue"
+                className="absolute top-4 right-4 p-1.5 rounded-lg bg-background border border-border text-text-secondary hover:text-text-primary transition-all focus:outline-none focus:ring-2 focus:ring-focus"
                 aria-label="Cerrar detalles de caso de estudio"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
@@ -271,28 +271,28 @@ export default function ProjectsGrid() {
               {/* Modal Content Body */}
               <div className="p-6 sm:p-8 space-y-6">
                 <div>
-                  <span className="px-2 py-0.5 text-[10px] font-bold font-mono text-accentCyan bg-accentCyan/10 border border-accentCyan/20 rounded-full uppercase">
+                  <span className="px-2 py-0.5 text-[10px] font-bold font-mono text-secondary bg-secondary/10 border border-secondary/20 rounded-full uppercase">
                     {selectedProject.status}
                   </span>
-                  <h3 id="modal-title" className="text-xl sm:text-2xl font-bold text-textMain mt-3">{selectedProject.title}</h3>
-                  <p className="text-xs font-mono text-accentBlue mt-1">Lanzamiento: {selectedProject.date}</p>
+                  <h3 id="modal-title" className="text-xl sm:text-2xl font-bold text-text-primary mt-3">{selectedProject.title}</h3>
+                  <p className="text-xs font-mono text-primary mt-1">Lanzamiento: {selectedProject.date}</p>
                 </div>
 
                 <div className="space-y-2">
-                  <h4 className="text-xs font-mono font-bold text-textSub uppercase tracking-wider">Descripción del Proyecto</h4>
-                  <p className="text-sm text-textSub leading-relaxed">{selectedProject.description}</p>
+                  <h4 className="text-xs font-mono font-bold text-text-secondary uppercase tracking-wider">Descripción del Proyecto</h4>
+                  <p className="text-sm text-text-secondary leading-relaxed">{selectedProject.description}</p>
                 </div>
 
                 <div className="space-y-2">
-                  <h4 className="text-xs font-mono font-bold text-textSub uppercase tracking-wider">Detalles</h4>
-                  <p className="text-sm text-textSub leading-relaxed">{selectedProject.details}</p>
+                  <h4 className="text-xs font-mono font-bold text-text-secondary uppercase tracking-wider">Detalles</h4>
+                  <p className="text-sm text-text-secondary leading-relaxed">{selectedProject.details}</p>
                 </div>
 
                 <div className="space-y-2">
-                  <h4 className="text-xs font-mono font-bold text-textSub uppercase tracking-wider">Stack Utilizado</h4>
+                  <h4 className="text-xs font-mono font-bold text-text-secondary uppercase tracking-wider">Stack Utilizado</h4>
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {selectedProject.stack.map((s) => (
-                      <span key={s} className="px-2.5 py-1 text-xs font-mono bg-background text-textMain border border-border rounded">
+                      <span key={s} className="px-2.5 py-1 text-xs font-mono bg-background text-text-primary border border-border rounded">
                         {s}
                       </span>
                     ))}
@@ -305,7 +305,7 @@ export default function ProjectsGrid() {
                     href={selectedProject.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 py-2 border border-border text-textSub hover:text-textMain rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors focus:outline-none focus:ring-1 focus:ring-accentBlue"
+                    className="px-4 py-2 border border-border text-text-secondary hover:text-text-primary rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors focus:outline-none focus:ring-1 focus:ring-focus"
                   >
                     Ver en GitHub
                   </a>
@@ -314,7 +314,7 @@ export default function ProjectsGrid() {
                       href={selectedProject.demo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-2 bg-accentBlue text-white hover:bg-accentBlue/90 rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors focus:outline-none focus:ring-1 focus:ring-accentCyan"
+                      className="px-4 py-2 bg-primary text-text-inverse hover:bg-primary-hover rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors focus:outline-none focus:ring-1 focus:ring-secondary"
                     >
                       Ver Demo
                     </a>

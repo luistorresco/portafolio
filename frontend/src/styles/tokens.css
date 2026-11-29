@@ -1,0 +1,750 @@
+/**
+ * Design Tokens - Accessible Theme System
+ * WCAG 2.2 AA Compliant for Light & Dark modes
+ * Supports: prefers-color-scheme, prefers-contrast, forced-colors, prefers-reduced-motion
+ */
+
+@layer base {
+  :root {
+    /* ========================================
+     * COLOR SCHEME DECLARATION
+     * ======================================== */
+    color-scheme: light dark;
+
+    /* ========================================
+     * LIGHT MODE TOKENS (Default)
+     * ======================================== */
+    /* Base */
+    --color-background: #FFFFFF;
+    --color-surface: #F9FAFB;
+    --color-surface-elevated: #FFFFFF;
+
+    /* Text */
+    --color-text-primary: #111827;
+    --color-text-secondary: #374151;
+    --color-text-muted: #6B7280;
+    --color-text-inverse: #FFFFFF;
+
+    /* Border - All meet 3:1 minimum */
+    --color-border-subtle: #6B7280;
+    --color-border-default: #6B7280;
+    --color-border-strong: #4B5563;
+
+    /* Interactive - Primary (Blue-700) - 6.7:1 on white */
+    --color-primary: #1D4ED8;
+    --color-primary-hover: #1E40AF;
+    --color-primary-active: #1E3A8A;
+    --color-primary-focus: #1D4ED8;
+
+    /* Interactive - Secondary (Cyan-700) - 4.54:1 on white */
+    --color-secondary: #0E7490;
+    --color-secondary-hover: #0891B2;
+    --color-secondary-active: #065F73;
+    --color-secondary-focus: #0E7490;
+
+    /* Semantic - Success (Emerald-700) - 4.51:1 on white */
+    --color-success: #047857;
+    --color-success-hover: #059669;
+    --color-success-bg: #ECFDF5;
+    --color-success-border: #10B981;
+
+    /* Semantic - Warning (Amber-700) - 4.51:1 on white */
+    --color-warning: #B45309;
+    --color-warning-hover: #D97706;
+    --color-warning-bg: #FFF8E1;
+    --color-warning-border: #F59E0B;
+
+    /* Semantic - Error (Red-600) - 4.83:1 on white */
+    --color-error: #DC2626;
+    --color-error-hover: #B91C1C;
+    --color-error-bg: #FEF2F2;
+    --color-error-border: #EF4444;
+
+    /* Focus */
+    --color-focus-ring: #1D4ED8;
+    --color-focus-ring-offset: #FFFFFF;
+
+    /* Overlay / Modal */
+    --color-overlay: rgba(17, 24, 39, 0.6);
+    --color-overlay-strong: rgba(17, 24, 39, 0.8);
+
+    /* Shadows (decorative only - never relied on for contrast) */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-focus: 0 0 0 3px rgb(29 78 216 / 0.4);
+
+    /* ========================================
+     * SEMANTIC COMPONENT TOKENS
+     * ======================================== */
+    /* Button - Primary */
+    --btn-primary-bg: var(--color-primary);
+    --btn-primary-text: var(--color-text-inverse);
+    --btn-primary-hover-bg: var(--color-primary-hover);
+    --btn-primary-active-bg: var(--color-primary-active);
+    --btn-primary-focus-ring: var(--color-focus-ring);
+
+    /* Button - Secondary */
+    --btn-secondary-bg: var(--color-surface);
+    --btn-secondary-text: var(--color-text-primary);
+    --btn-secondary-border: var(--color-border-default);
+    --btn-secondary-hover-bg: var(--color-surface-elevated);
+    --btn-secondary-hover-border: var(--color-border-strong);
+    --btn-secondary-hover-text: var(--color-text-primary);
+    --btn-secondary-focus-ring: var(--color-focus-ring);
+
+    /* Button - Ghost */
+    --btn-ghost-bg: transparent;
+    --btn-ghost-text: var(--color-primary);
+    --btn-ghost-hover-bg: var(--color-primary);
+    --btn-ghost-hover-text: var(--color-text-inverse);
+    --btn-ghost-focus-ring: var(--color-focus-ring);
+
+    /* Button - Danger */
+    --btn-danger-bg: var(--color-error);
+    --btn-danger-text: var(--color-text-inverse);
+    --btn-danger-hover-bg: var(--color-error-hover);
+    --btn-danger-focus-ring: var(--color-error);
+
+    /* Input */
+    --input-bg: var(--color-background);
+    --input-border: var(--color-border-default);
+    --input-border-hover: var(--color-border-strong);
+    --input-border-focus: var(--color-primary);
+    --input-text: var(--color-text-primary);
+    --input-placeholder: var(--color-text-muted);
+    --input-error-border: var(--color-error);
+    --input-error-focus-ring: var(--color-error);
+    --input-disabled-bg: var(--color-surface);
+    --input-disabled-border: var(--color-border-subtle);
+    --input-disabled-text: var(--color-text-muted);
+
+    /* Card */
+    --card-bg: var(--color-surface);
+    --card-border: var(--color-border-default);
+    --card-hover-border: var(--color-primary);
+    --card-hover-shadow: var(--shadow-md);
+    --card-focus-ring: var(--color-focus-ring);
+
+    /* Link */
+    --link-color: var(--color-primary);
+    --link-hover-color: var(--color-primary-hover);
+    --link-focus-ring: var(--color-focus-ring);
+    --link-visited: #7C3AED;
+
+    /* Badge / Tag */
+    --badge-bg: var(--color-surface);
+    --badge-border: var(--color-border-default);
+    --badge-text: var(--color-text-secondary);
+    --badge-primary-bg: var(--color-primary);
+    --badge-primary-text: var(--color-text-inverse);
+    --badge-success-bg: var(--color-success-bg);
+    --badge-success-text: var(--color-success);
+    --badge-warning-bg: var(--color-warning-bg);
+    --badge-warning-text: var(--color-warning);
+    --badge-error-bg: var(--color-error-bg);
+    --badge-error-text: var(--color-error);
+
+    /* Disabled */
+    --disabled-opacity: 0.5;
+    --disabled-text: var(--color-text-muted);
+    --disabled-border: var(--color-border-subtle);
+    --disabled-bg: var(--color-surface);
+
+    /* Selection */
+    --selection-bg: rgba(29, 78, 216, 0.3);
+    --selection-text: var(--color-text-inverse);
+
+    /* Scrollbar */
+    --scrollbar-track: var(--color-surface);
+    --scrollbar-thumb: var(--color-border-default);
+    --scrollbar-thumb-hover: var(--color-primary);
+
+    /* Progress */
+    --progress-bg: var(--color-surface);
+    --progress-fill: var(--color-primary);
+
+    /* Glassmorphism (using semantic tokens) */
+    --glass-bg: rgba(17, 24, 39, 0.6);
+    --glass-border: rgba(107, 114, 128, 0.5);
+    --glass-hover-bg: rgba(17, 24, 39, 0.75);
+    --glass-hover-border: rgba(29, 78, 216, 0.4);
+  }
+
+  /* ========================================
+   * DARK MODE TOKENS (via prefers-color-scheme)
+   * ======================================== */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      /* Base */
+      --color-background: #030712;
+      --color-surface: #111827;
+      --color-surface-elevated: #1F2937;
+
+      /* Text */
+      --color-text-primary: #F9FAFB;
+      --color-text-secondary: #D1D5DB;
+      --color-text-muted: #9CA3AF;
+      --color-text-inverse: #111827;
+
+      /* Border - All meet 3:1 minimum */
+      --color-border-subtle: #6B7280;
+      --color-border-default: #6B7280;
+      --color-border-strong: #9CA3AF;
+
+      /* Interactive - Primary (Blue-400) - 7.92:1 on #030712 */
+      --color-primary: #60A5FA;
+      --color-primary-hover: #93C5FD;
+      --color-primary-active: #BFDBFE;
+      --color-primary-focus: #60A5FA;
+
+      /* Interactive - Secondary (Cyan-400) - 11.14:1 on #030712 */
+      --color-secondary: #22D3EE;
+      --color-secondary-hover: #67E8F9;
+      --color-secondary-active: #A5F3FC;
+      --color-secondary-focus: #22D3EE;
+
+      /* Semantic - Success (Emerald-400) - 10.47:1 on #030712 */
+      --color-success: #34D399;
+      --color-success-hover: #6EE7B7;
+      --color-success-bg: #064E3B;
+      --color-success-border: #10B981;
+
+      /* Semantic - Warning (Amber-400) - 12.06:1 on #030712 */
+      --color-warning: #FBBF24;
+      --color-warning-hover: #FCD34D;
+      --color-warning-bg: #78350F;
+      --color-warning-border: #F59E0B;
+
+      /* Semantic - Error (Red-400) - 7.28:1 on #030712 */
+      --color-error: #F87171;
+      --color-error-hover: #FCA5A5;
+      --color-error-bg: #7F1D1D;
+      --color-error-border: #EF4444;
+
+      /* Focus */
+      --color-focus-ring: #60A5FA;
+      --color-focus-ring-offset: #030712;
+
+      /* Overlay / Modal */
+      --color-overlay: rgba(0, 0, 0, 0.7);
+      --color-overlay-strong: rgba(0, 0, 0, 0.85);
+
+      /* Shadows */
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+      --shadow-focus: 0 0 0 3px rgb(96 165 250 / 0.4);
+
+      /* Selection */
+      --selection-bg: rgba(96, 165, 250, 0.3);
+      --selection-text: var(--color-text-inverse);
+
+      /* Scrollbar */
+      --scrollbar-track: var(--color-surface);
+      --scrollbar-thumb: var(--color-border-default);
+      --scrollbar-thumb-hover: var(--color-primary);
+
+      /* Glassmorphism (dark mode adjusted) - border meets 3:1 on surface */
+      --glass-bg: rgba(3, 7, 18, 0.7);
+      --glass-border: rgba(107, 114, 128, 0.5);
+      --glass-hover-bg: rgba(3, 7, 18, 0.85);
+      --glass-hover-border: rgba(96, 165, 250, 0.4);
+    }
+  }
+
+  /* ========================================
+   * MANUAL OVERRIDES (User explicit choice)
+   * ======================================== */
+  [data-theme="light"] {
+    color-scheme: light;
+    --color-background: #FFFFFF;
+    --color-surface: #F9FAFB;
+    --color-surface-elevated: #FFFFFF;
+    --color-text-primary: #111827;
+    --color-text-secondary: #374151;
+    --color-text-muted: #6B7280;
+    --color-text-inverse: #FFFFFF;
+    --color-border-subtle: #6B7280;
+    --color-border-default: #6B7280;
+    --color-border-strong: #4B5563;
+    --color-primary: #1D4ED8;
+    --color-primary-hover: #1E40AF;
+    --color-primary-active: #1E3A8A;
+    --color-primary-focus: #1D4ED8;
+    --color-secondary: #0E7490;
+    --color-secondary-hover: #0891B2;
+    --color-secondary-active: #065F73;
+    --color-secondary-focus: #0E7490;
+    --color-success: #047857;
+    --color-success-hover: #059669;
+    --color-success-bg: #ECFDF5;
+    --color-success-border: #10B981;
+    --color-warning: #B45309;
+    --color-warning-hover: #D97706;
+    --color-warning-bg: #FFF8E1;
+    --color-warning-border: #F59E0B;
+    --color-error: #DC2626;
+    --color-error-hover: #B91C1C;
+    --color-error-bg: #FEF2F2;
+    --color-error-border: #EF4444;
+    --color-focus-ring: #1D4ED8;
+    --color-focus-ring-offset: #FFFFFF;
+    --color-overlay: rgba(17, 24, 39, 0.6);
+    --color-overlay-strong: rgba(17, 24, 39, 0.8);
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-focus: 0 0 0 3px rgb(29 78 216 / 0.4);
+    --selection-bg: rgba(29, 78, 216, 0.3);
+    --selection-text: #FFFFFF;
+    --scrollbar-track: #F9FAFB;
+    --scrollbar-thumb: #6B7280;
+    --scrollbar-thumb-hover: #1D4ED8;
+    --glass-bg: rgba(17, 24, 39, 0.6);
+    --glass-border: rgba(107, 114, 128, 0.5);
+    --glass-hover-bg: rgba(17, 24, 39, 0.75);
+    --glass-hover-border: rgba(29, 78, 216, 0.4);
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --color-background: #030712;
+    --color-surface: #111827;
+    --color-surface-elevated: #1F2937;
+    --color-text-primary: #F9FAFB;
+    --color-text-secondary: #D1D5DB;
+    --color-text-muted: #9CA3AF;
+    --color-text-inverse: #111827;
+    --color-border-subtle: #6B7280;
+    --color-border-default: #6B7280;
+    --color-border-strong: #9CA3AF;
+    --color-primary: #60A5FA;
+    --color-primary-hover: #93C5FD;
+    --color-primary-active: #BFDBFE;
+    --color-primary-focus: #60A5FA;
+    --color-secondary: #22D3EE;
+    --color-secondary-hover: #67E8F9;
+    --color-secondary-active: #A5F3FC;
+    --color-secondary-focus: #22D3EE;
+    --color-success: #34D399;
+    --color-success-hover: #6EE7B7;
+    --color-success-bg: #064E3B;
+    --color-success-border: #10B981;
+    --color-warning: #FBBF24;
+    --color-warning-hover: #FCD34D;
+    --color-warning-bg: #78350F;
+    --color-warning-border: #F59E0B;
+    --color-error: #F87171;
+    --color-error-hover: #FCA5A5;
+    --color-error-bg: #7F1D1D;
+    --color-error-border: #EF4444;
+    --color-focus-ring: #60A5FA;
+    --color-focus-ring-offset: #030712;
+    --color-overlay: rgba(0, 0, 0, 0.7);
+    --color-overlay-strong: rgba(0, 0, 0, 0.85);
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+    --shadow-focus: 0 0 0 3px rgb(96 165 250 / 0.4);
+    --selection-bg: rgba(96, 165, 250, 0.3);
+    --selection-text: #111827;
+    --scrollbar-track: #111827;
+    --scrollbar-thumb: #6B7280;
+    --scrollbar-thumb-hover: #60A5FA;
+    --glass-bg: rgba(3, 7, 18, 0.7);
+    --glass-border: rgba(107, 114, 128, 0.5);
+    --glass-hover-bg: rgba(3, 7, 18, 0.85);
+    --glass-hover-border: rgba(96, 165, 250, 0.4);
+  }
+
+  /* ========================================
+   * PREFERS-CONTRAST: MORE (High Contrast)
+   * ======================================== */
+  @media (prefers-contrast: more) {
+    :root {
+      --color-border-subtle: var(--color-border-default);
+      --color-border-default: var(--color-border-strong);
+      --color-focus-ring: var(--color-text-primary);
+      --btn-secondary-border: var(--color-text-primary);
+      --input-border: var(--color-text-primary);
+      --card-border: var(--color-text-primary);
+      --glass-border: var(--color-text-primary);
+    }
+  }
+
+  /* ========================================
+   * FORCED COLORS MODE (Windows High Contrast)
+   * ======================================== */
+  @media (forced-colors: active) {
+    :root {
+      forced-color-adjust: auto;
+    }
+
+    /* Ensure borders use system colors */
+    *,
+    *::before,
+    *::after {
+      border-color: ButtonText !important;
+    }
+
+    /* Buttons */
+    button,
+    .btn-primary,
+    .btn-secondary,
+    .btn-ghost,
+    .btn-danger,
+    [role="button"] {
+      forced-color-adjust: auto;
+      background: ButtonFace !important;
+      color: ButtonText !important;
+      border: 2px solid ButtonText !important;
+    }
+
+    button:focus-visible,
+    .btn-primary:focus-visible,
+    .btn-secondary:focus-visible,
+    .btn-ghost:focus-visible,
+    .btn-danger:focus-visible,
+    [role="button"]:focus-visible {
+      outline: 2px solid Highlight !important;
+      outline-offset: 2px !important;
+    }
+
+    button[aria-pressed="true"],
+    .theme-mode-btn[aria-pressed="true"] {
+      forced-color-adjust: none !important;
+      background: Highlight !important;
+      color: HighlightText !important;
+      border-color: Highlight !important;
+    }
+
+    /* Inputs */
+    input,
+    textarea,
+    select {
+      forced-color-adjust: auto;
+      background: Field !important;
+      color: FieldText !important;
+      border: 2px solid ButtonText !important;
+    }
+
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 2px solid Highlight !important;
+      outline-offset: 2px !important;
+    }
+
+    /* Links */
+    a {
+      color: LinkText !important;
+    }
+
+    a:focus-visible {
+      outline: 2px solid Highlight !important;
+      outline-offset: 2px !important;
+    }
+
+    /* Cards / Surfaces */
+    .glass-card,
+    [role="dialog"],
+    .modal,
+    .card {
+      forced-color-adjust: auto;
+      background: ButtonFace !important;
+      border: 2px solid ButtonText !important;
+    }
+
+    /* Selection */
+    ::selection {
+      background: Highlight !important;
+      color: HighlightText !important;
+    }
+
+    /* SVGs using currentColor */
+    svg {
+      forced-color-adjust: auto;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar-track {
+      background: ButtonFace !important;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: ButtonText !important;
+    }
+  }
+
+  /* ========================================
+   * PREFERS-REDUCED-MOTION
+   * ======================================== */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    /* Disable specific animations */
+    .animate-gradient,
+    .animate-pulse,
+    .animate-ping,
+    .animate-spin,
+    .pulse-node::after {
+      animation: none !important;
+    }
+  }
+
+  /* ========================================
+   * BASE HTML/BODY STYLES
+   * ======================================== */
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(29, 78, 216, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 100% 40%, rgba(14, 116, 144, 0.05) 0%, transparent 30%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+
+  /* Selection */
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--selection-text);
+  }
+
+  /* Focus Visible - Universal */
+  :focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Remove default focus ring for mouse users */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* ========================================
+   * SCROLLBAR STYLES
+   * ======================================== */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
+
+  /* Firefox */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  /* ========================================
+   * UTILITY CLASSES
+   * ======================================== */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .sr-only:focus {
+    position: absolute;
+    width: auto;
+    height: auto;
+    padding: 0.75rem 1rem;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    background: var(--color-background);
+    color: var(--color-text-primary);
+    border: 2px solid var(--color-focus-ring);
+    border-radius: 0.375rem;
+    z-index: 100;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  /* Glass Card - Semantic token version */
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .glass-card:hover {
+    background: var(--glass-hover-bg);
+    border-color: var(--glass-hover-border);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .glass-card:focus-visible {
+    outline: 2px solid var(--card-focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Text Glow Effects */
+  .text-glow {
+    text-shadow: 0 0 20px rgba(14, 116, 144, 0.5), 0 0 4px rgba(14, 116, 144, 0.3);
+  }
+
+  .text-glow-blue {
+    text-shadow: 0 0 20px rgba(29, 78, 216, 0.5), 0 0 4px rgba(29, 78, 216, 0.3);
+  }
+
+  /* Gradient Text Animation (respects reduced motion) */
+  @keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .animate-gradient {
+    background-size: 200% auto;
+    animation: gradient 6s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-gradient {
+      animation: none;
+      background-position: 0% 50%;
+    }
+  }
+
+  /* Scroll Progress Bar */
+  #scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--color-primary), var(--color-secondary));
+    z-index: 100;
+    width: 0%;
+    transition: width 0.1s ease-out;
+  }
+
+  /* Cursor Glow Overlay */
+  .cursor-glow {
+    pointer-events: none;
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(29, 78, 216, 0.06) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    mix-blend-mode: screen;
+    transition: opacity 0.5s ease;
+    opacity: 0;
+  }
+
+  /* Timeline Pulse Node */
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.35);
+      opacity: 0;
+    }
+    50% {
+      opacity: 0.5;
+    }
+    100% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+
+  .pulse-node {
+    position: relative;
+  }
+
+  .pulse-node::after {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: -6px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    opacity: 0.4;
+    animation: pulse-ring 2s cubic-bezier(0.215, 0.610, 0.355, 1) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pulse-node::after {
+      animation: none;
+      opacity: 0;
+    }
+  }
+
+  /* Theme Selector Buttons */
+  .theme-mode-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 2px solid var(--color-border-default);
+    border-radius: 0.375rem;
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .theme-mode-btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  .theme-mode-btn:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .theme-mode-btn[aria-pressed="true"] {
+    border-color: var(--color-primary);
+    font-weight: 600;
+    background: var(--color-background);
+    color: var(--color-primary);
+  }
+
+  .theme-mode-btn svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+}

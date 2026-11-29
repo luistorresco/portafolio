@@ -19,7 +19,7 @@ export default function ContactForm() {
   });
 
   const [errors, setErrors] = useState<ValidationErrors>({});
-  
+
   // Toast Alert Notification state
   const [toast, setToast] = useState<{
     show: boolean;
@@ -126,33 +126,33 @@ export default function ContactForm() {
   return (
     <section id="contact" className="py-section-gap bg-background relative overflow-hidden">
       {/* Glow background */}
-      <div className="absolute top-[30%] left-[50%] -translate-x-[50%] w-[500px] h-[300px] bg-accentBlue/5 rounded-full filter blur-[120px] pointer-events-none" aria-hidden="true"></div>
+      <div className="absolute top-[30%] left-[50%] -translate-x-[50%] w-[500px] h-[300px] bg-primary/5 rounded-full filter blur-[120px] pointer-events-none" aria-hidden="true"></div>
 
       <div className="max-w-3xl mx-auto px-gutter relative z-10">
         <div className="glass-card rounded-xl p-8 sm:p-12 border border-border">
-          
+
           <div className="text-center mb-10">
-            <span className="font-mono text-accentCyan text-xs tracking-widest uppercase mb-2 block">CONTACTO</span>
-            <h2 className="text-3xl font-bold text-textMain tracking-tight">Hablemos de Arquitectura</h2>
-            <p className="text-sm text-textSub mt-2 max-w-md mx-auto">
+            <span className="font-mono text-secondary text-xs tracking-widest uppercase mb-2 block">CONTACTO</span>
+            <h2 className="text-3xl font-bold text-text-primary tracking-tight">Hablemos de Arquitectura</h2>
+            <p className="text-sm text-text-secondary mt-2 max-w-md mx-auto">
               ¿Quieres escalar tu infraestructura o necesitas automatizar procesos complejos? Completa el formulario.
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-            
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              
+
               {/* Name Input */}
               <div className="space-y-1.5">
-                <label htmlFor="contact-name" className="text-xs font-mono font-bold text-textSub uppercase tracking-wider">Nombre Completo <span className="text-error">*</span></label>
+                <label htmlFor="contact-name" className="text-xs font-mono font-bold text-text-secondary uppercase tracking-wider">Nombre Completo <span className="text-error">*</span></label>
                 <input
                   type="text"
                   id="contact-name"
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  className={`w-full px-4 py-2.5 bg-background border rounded-lg text-sm text-textMain focus:outline-none focus:ring-1 focus:ring-accentBlue ${errors.name ? 'border-error focus:border-error' : 'border-border focus:border-accentBlue'}`}
+                  className={`w-full px-4 py-2.5 bg-background border rounded-lg text-sm text-text-primary focus:outline-none focus:ring-1 focus:ring-focus ${errors.name ? 'border-error focus:border-error' : 'border-border focus:border-focus'}`}
                   aria-required="true"
                   aria-invalid={errors.name ? 'true' : 'false'}
                   aria-describedby={errors.name ? 'name-error' : undefined}
@@ -164,14 +164,14 @@ export default function ContactForm() {
 
               {/* Email Input */}
               <div className="space-y-1.5">
-                <label htmlFor="contact-email" className="text-xs font-mono font-bold text-textSub uppercase tracking-wider">Correo Electrónico <span className="text-error">*</span></label>
+                <label htmlFor="contact-email" className="text-xs font-mono font-bold text-text-secondary uppercase tracking-wider">Correo Electrónico <span className="text-error">*</span></label>
                 <input
                   type="email"
                   id="contact-email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  className={`w-full px-4 py-2.5 bg-background border rounded-lg text-sm text-textMain focus:outline-none focus:ring-1 focus:ring-accentBlue ${errors.email ? 'border-error focus:border-error' : 'border-border focus:border-accentBlue'}`}
+                  className={`w-full px-4 py-2.5 bg-background border rounded-lg text-sm text-text-primary focus:outline-none focus:ring-1 focus:ring-focus ${errors.email ? 'border-error focus:border-error' : 'border-border focus:border-focus'}`}
                   aria-required="true"
                   aria-invalid={errors.email ? 'true' : 'false'}
                   aria-describedby={errors.email ? 'email-error' : undefined}
@@ -185,27 +185,27 @@ export default function ContactForm() {
 
             {/* Company (Optional) */}
             <div className="space-y-1.5">
-              <label htmlFor="contact-company" className="text-xs font-mono font-bold text-textSub uppercase tracking-wider">Empresa / Organización</label>
+              <label htmlFor="contact-company" className="text-xs font-mono font-bold text-text-secondary uppercase tracking-wider">Empresa / Organización</label>
               <input
                 type="text"
                 id="contact-company"
                 name="company"
                 value={formData.company}
                 onChange={handleChange}
-                className="w-full px-4 py-2.5 bg-background border border-border rounded-lg text-sm text-textMain focus:outline-none focus:border-accentBlue focus:ring-1 focus:ring-accentBlue"
+                className="w-full px-4 py-2.5 bg-background border border-border rounded-lg text-sm text-text-primary focus:outline-none focus:border-focus focus:ring-1 focus:ring-focus"
               />
             </div>
 
             {/* Message input */}
             <div className="space-y-1.5">
-              <label htmlFor="contact-message" className="text-xs font-mono font-bold text-textSub uppercase tracking-wider">Mensaje <span className="text-error">*</span></label>
+              <label htmlFor="contact-message" className="text-xs font-mono font-bold text-text-secondary uppercase tracking-wider">Mensaje <span className="text-error">*</span></label>
               <textarea
                 id="contact-message"
                 name="message"
                 rows={5}
                 value={formData.message}
                 onChange={handleChange}
-                className={`w-full px-4 py-2.5 bg-background border rounded-lg text-sm text-textMain focus:outline-none focus:ring-1 focus:ring-accentBlue ${errors.message ? 'border-error focus:border-error' : 'border-border focus:border-accentBlue'}`}
+                className={`w-full px-4 py-2.5 bg-background border rounded-lg text-sm text-text-primary focus:outline-none focus:ring-1 focus:ring-focus ${errors.message ? 'border-error focus:border-error' : 'border-border focus:border-focus'}`}
                 aria-required="true"
                 aria-invalid={errors.message ? 'true' : 'false'}
                 aria-describedby={errors.message ? 'message-error' : undefined}
@@ -219,7 +219,7 @@ export default function ContactForm() {
             <div className="pt-2">
               <button
                 type="submit"
-                className="w-full py-4 bg-accentBlue text-white font-bold rounded-lg hover:scale-[1.01] hover:bg-accentBlue/90 active:scale-[0.99] transition-all flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-accentCyan"
+                className="w-full py-4 bg-primary text-text-inverse font-bold rounded-lg hover:scale-[1.01] hover:bg-primary-hover active:scale-[0.99] transition-all flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-secondary"
               >
                 ENVIAR CONSULTA
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -245,10 +245,10 @@ export default function ContactForm() {
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
             )}
             <div>{toast.message}</div>
-            
+
             <button
               onClick={() => setToast((prev) => ({ ...prev, show: false }))}
-              className="text-textSub hover:text-textMain ml-auto focus:outline-none"
+              className="text-text-secondary hover:text-text-primary ml-auto focus:outline-none"
               aria-label="Cerrar notificación"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>

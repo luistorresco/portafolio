@@ -4,33 +4,33 @@ const credentials = [
     title: "AWS Solutions Architect",
     issuer: "Amazon Web Services",
     type: "Professional",
-    color: "text-accentCyan"
+    color: "text-secondary"
   },
   {
     title: "CKA: Certified Kubernetes Administrator",
     issuer: "The Linux Foundation",
     type: "Orchestration",
-    color: "text-accentBlue"
+    color: "text-primary"
   },
   {
     title: "HashiCorp Vault Associate",
     issuer: "HashiCorp",
     type: "Security & Secrets",
-    color: "text-accentCyan"
+    color: "text-secondary"
   },
   {
     title: "Google Associate Cloud Engineer",
     issuer: "Google Cloud",
     type: "Cloud Computing",
-    color: "text-accentBlue"
+    color: "text-primary"
   }
 ];
 ---
 
 <section class="py-16 bg-surface/30 border-y border-border/80">
   <div class="max-w-container-max mx-auto px-gutter">
-    <h2 class="text-2xl font-bold text-textMain text-center tracking-tight mb-8">Certificaciones y Credenciales</h2>
-    
+    <h2 class="text-2xl font-bold text-text-primary text-center tracking-tight mb-8">Certificaciones y Credenciales</h2>
+
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {credentials.map((cred) => (
         <div class="glass-card p-6 rounded-xl text-center flex flex-col items-center justify-center hover:-translate-y-1 duration-300">
@@ -38,8 +38,8 @@ const credentials = [
           <span class={`mb-4 ${cred.color}`}>
             <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-award"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
           </span>
-          <div class="font-bold text-sm text-textMain mb-1">{cred.title}</div>
-          <div class="font-mono text-[10px] text-textSub uppercase tracking-wider">{cred.issuer} &bull; {cred.type}</div>
+          <div class="font-bold text-sm text-text-primary mb-1">{cred.title}</div>
+          <div class="font-mono text-[10px] text-text-secondary uppercase tracking-wider">{cred.issuer} &bull; {cred.type}</div>
         </div>
       ))}
     </div>
