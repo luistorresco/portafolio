@@ -18,8 +18,10 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://luistorres.dev');
     <script is:inline>
       (function () {
         try {
-          var t = localStorage.getItem('theme');
-          if (t !== 'light') document.documentElement.classList.add('dark');
+          var m = localStorage.getItem('theme-mode');
+          var mode = (m === 'light' || m === 'dark') ? m : 'system';
+          var resolved = mode === 'system' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : mode;
+          if (resolved === 'dark') document.documentElement.classList.add('dark');
           var l = localStorage.getItem('lang') || 'es';
           document.documentElement.setAttribute('lang', l);
         } catch (e) {}
