@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 
-const CONTACT_EMAIL = 'l.torres@devops.com';
-
 interface ValidationErrors {
   name?: string;
   email?: string;
@@ -20,7 +18,8 @@ const DICT = {
       emailLabel: 'Correo Electrónico *',
       companyLabel: 'Empresa / Organización',
       messageLabel: 'Mensaje *',
-      submit: 'ENVIAR CONSULTA'
+      submit: 'ENVIAR CONSULTA',
+      sending: 'Enviando...'
     },
     validation: {
       nameRequired: 'El nombre es obligatorio',
@@ -31,7 +30,8 @@ const DICT = {
       messageMinLength: 'El mensaje debe tener al menos 10 caracteres'
     },
     toast: {
-      success: 'Se abrió tu cliente de correo con el mensaje listo para enviar.',
+      success: '¡Mensaje enviado correctamente! Te responderé pronto.',
+      error: 'Error al enviar el mensaje. Inténtalo de nuevo o escríbeme directamente.',
       close: 'Cerrar notificación'
     }
   },
@@ -44,7 +44,8 @@ const DICT = {
       emailLabel: 'Email *',
       companyLabel: 'Company / Organization',
       messageLabel: 'Message *',
-      submit: 'SEND INQUIRY'
+      submit: 'SEND INQUIRY',
+      sending: 'Sending...'
     },
     validation: {
       nameRequired: 'Name is required',
@@ -55,7 +56,8 @@ const DICT = {
       messageMinLength: 'Message must be at least 10 characters'
     },
     toast: {
-      success: 'Your email client opened with the message ready to send.',
+      success: 'Message sent successfully! I\'ll get back to you soon.',
+      error: 'Failed to send message. Please try again or email me directly.',
       close: 'Close notification'
     }
   },
@@ -78,6 +80,7 @@ export default function ContactForm() {
   });
 
   const [errors, setErrors] = useState<ValidationErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Toast Alert Notification state
   const [toast, setToast] = useState<{
@@ -132,54 +135,63 @@ export default function ContactForm() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
 
-    // The site is fully static: compose the message and hand it to the
-    // visitor's mail client instead of posting to a backend.
-    const subject = `Contacto desde el portafolio — ${formData.name}`;
-    const body = [
-      `Nombre: ${formData.name}`,
-      `Correo: ${formData.email}`,
-      formData.company.trim() ? `Empresa: ${formData.company}` : null,
-      '',
-      formData.message,
-    ]
-      .filter((line): line is string => line !== null)
-      .join('\n');
+    setIsSubmitting(true);
 
-    const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
+    try {
+      const formDataToSend = new FormData();
+      formDataToSend.append('name', formData.name);
+      formDataToSend.append('email', formData.email);
+      formDataToSend.append('company', formData.company);
+      formDataToSend.append('message', formData.message);
 
-    window.location.href = mailto;
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        body: formDataToSend,
+      });
 
-    setToast({
-      show: true,
-      type: 'success',
-      message: t.toast.success,
-    });
+      const result = await response.json();
 
-    // Confetti burst
-    confetti({
-      particleCount: 100,
-      spread: 70,
-      origin: { y: 0.8 }
-    });
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || 'Failed to send');
+      }
 
-    // Clear Form
-    setFormData({
-      name: '',
-      email: '',
-      company: '',
-      message: ''
-    });
+      setToast({
+        show: true,
+        type: 'success',
+        message: t.toast.success,
+      });
 
-    // Auto close toast after 6 seconds
-    setTimeout(() => {
-      setToast((prev) => ({ ...prev, show: false }));
-    }, 6000);
+      // Confetti burst
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.8 }
+      });
+
+      // Clear Form
+      setFormData({
+        name: '',
+        email: '',
+        company: '',
+        message: ''
+      });
+    } catch (error) {
+      setToast({
+        show: true,
+        type: 'error',
+        message: t.toast.error,
+      });
+    } finally {
+      setIsSubmitting(false);
+      // Auto close toast after 6 seconds
+      setTimeout(() => {
+        setToast((prev) => ({ ...prev, show: false }));
+      }, 6000);
+    }
   };
 
   return (
@@ -215,6 +227,7 @@ export default function ContactForm() {
                   aria-required="true"
                   aria-invalid={errors.name ? 'true' : 'false'}
                   aria-describedby={errors.name ? 'name-error' : undefined}
+                  disabled={isSubmitting}
                 />
                 {errors.name && (
                   <p id="name-error" className="text-xs text-error font-mono">{errors.name}</p>
@@ -234,6 +247,7 @@ export default function ContactForm() {
                   aria-required="true"
                   aria-invalid={errors.email ? 'true' : 'false'}
                   aria-describedby={errors.email ? 'email-error' : undefined}
+                  disabled={isSubmitting}
                 />
                 {errors.email && (
                   <p id="email-error" className="text-xs text-error font-mono">{errors.email}</p>
@@ -252,6 +266,7 @@ export default function ContactForm() {
                 value={formData.company}
                 onChange={handleChange}
                 className="w-full px-4 py-2.5 bg-background border border-border rounded-lg text-sm text-text-primary focus:outline-none focus:border-focus focus:ring-1 focus:ring-focus"
+                disabled={isSubmitting}
               />
             </div>
 
@@ -268,6 +283,7 @@ export default function ContactForm() {
                 aria-required="true"
                 aria-invalid={errors.message ? 'true' : 'false'}
                 aria-describedby={errors.message ? 'message-error' : undefined}
+                disabled={isSubmitting}
               ></textarea>
               {errors.message && (
                 <p id="message-error" className="text-xs text-error font-mono">{errors.message}</p>
@@ -278,10 +294,27 @@ export default function ContactForm() {
             <div className="pt-2">
               <button
                 type="submit"
-                className="w-full py-4 bg-primary text-text-inverse font-bold rounded-lg hover:scale-[1.01] hover:bg-primary-hover active:scale-[0.99] transition-all flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-secondary"
+                disabled={isSubmitting}
+                className={`w-full py-4 font-bold rounded-lg flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-secondary transition-all ${
+                  isSubmitting
+                    ? 'bg-primary/70 cursor-not-allowed'
+                    : 'bg-primary text-text-inverse hover:scale-[1.01] hover:bg-primary-hover active:scale-[0.99]'
+                }`}
               >
-                {t.form.submit}
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                {isSubmitting ? (
+                  <>
+                    <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                    </svg>
+                    {t.form.sending}
+                  </>
+                ) : (
+                  <>
+                    {t.form.submit}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  </>
+                )}
               </button>
             </div>
 
