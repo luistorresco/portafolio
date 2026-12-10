@@ -4,3 +4,7 @@
 {"message":"Re-optimizing dependencies because lockfile has changed","label":"vite","level":"info"}
 {"message":" astro  v7.4.14 ready in 308 ms\n┃ Local    http://localhost:4321/\n┃ Network  http://192.168.1.19:4321/\n           http://100.117.158.14:4321/","label":"SKIP_FORMAT","level":"info"}
 {"message":"watching for file changes...","label":null,"level":"info"}
+{"message":"Configuration file updated. Restarting...","label":null,"level":"info"}
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"server restarted.","label":"vite","level":"info"}
